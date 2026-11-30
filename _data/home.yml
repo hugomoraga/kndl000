@@ -10,8 +10,5 @@ collage:
   dynamic: true
 
 lab:
-  # Cuántas tarjetas "ARCHIVO_xx" se muestran en cada sorteo
-  sample_count: 10
-  # Cuántos poemas/reportes entran al JSON del laboratorio (pool para el shuffle)
-  poems_pool_limit: 50
-  melange_pool_limit: 50
+  # Cuántas piezas de cada tipo entran al sorteo de la muestra
+  pool_limit: 50
