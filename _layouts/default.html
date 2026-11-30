@@ -15,6 +15,7 @@
   </head>
   <body class="{{ page.body_class | default: 'interior-page' }}{% if page.collection == 'posts' %} diario-surface{% elsif page.collection == 'vestigios' %} vestigios-page{% endif %}">
     <main{% if page.main_class %} class="{{ page.main_class }}"{% endif %}>
+      {% unless page.url == "/" %}{% include top-index.html %}{% endunless %}
       {% include title.html %}
 
       {% if page.date and page.collection %}

@@ -1,10 +1,18 @@
 {%- assign _here = page.url -%}
+{%- assign _secondary_started = false -%}
 <nav class="archive-rail" aria-label="Secciones del archivo">
   <span class="archive-rail__progress" aria-hidden="true">
     <span class="archive-rail__progress-fill"></span>
   </span>
   <ul class="archive-rail__list">
     {%- for item in site.data.navigation -%}
+      {%- if item.primary == false and _secondary_started == false -%}
+        {%- assign _secondary_started = true -%}
+        <li class="archive-rail__divider" aria-hidden="true"></li>
+      {%- endif -%}
+
+      {%- assign _tier = "primary" -%}
+      {%- unless item.primary -%}{%- assign _tier = "secondary" -%}{%- endunless -%}
       {%- assign _active = false -%}
       {%- assign _current_attr = "" -%}
       {%- if _here == item.url -%}
@@ -18,11 +26,13 @@
           {%- endif -%}
         {%- endfor -%}
       {%- endif -%}
-      <li>
+
+      <li class="archive-rail__item archive-rail__item--{{ _tier }}">
         <a class="archive-rail__link{% if _active %} is-active{% endif %}"
            href="{{ item.url | relative_url }}"
            data-label="{{ item.name | escape }}"
            aria-label="{{ item.name | escape }}"
+           title="{{ item.description | escape }}"
            {%- if _current_attr != "" %} aria-current="{{ _current_attr }}"{% endif %}>
           <span class="sigil sigil--{{ item.sigil }}" aria-hidden="true"><span class="sigil__glyph">{{ item.glyph }}</span></span>
           <span class="archive-rail__name">{{ item.name }}</span>

@@ -1,0 +1,15 @@
+<details class="top-index">
+  <summary>Índice</summary>
+  <nav aria-label="Secciones del archivo">
+    <ul>
+      {% for item in site.data.navigation %}
+      <li>
+        <a href="{{ item.url | relative_url }}" title="{{ item.description | escape }}">
+          <span class="sigil sigil--{{ item.sigil }}" aria-hidden="true"><span class="sigil__glyph">{{ item.glyph }}</span></span>
+          <span>{{ item.name }}</span>
+        </a>
+      </li>
+      {% endfor %}
+    </ul>
+  </nav>
+</details>

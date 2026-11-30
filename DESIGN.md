@@ -165,6 +165,8 @@ components:
 
 KNDL 000 se comporta como un instrumento científico antiguo encendido en una habitación oscura. La portada no es una landing: es una cámara de niebla donde las señales invisibles —un poema, una imagen, una rutina de código— se condensan en trazas visibles. El fondo casi negro, la línea umbral de 1px y el canvas generativo hacen el trabajo; la interfaz se retira.
 
+La cámara de niebla es el instrumento de entrada, no el edificio: KNDL es un archivo de instrumentos donde cada sección mide una propiedad distinta. Ver `docs/ARCHIVO-DE-INSTRUMENTOS.md`.
+
 La voz es editorial y sobria, pero el mecanismo está a la vista. La serif carga el pensamiento; la mono mide y fecha; el canvas produce el fenómeno. Lo psicodélico aparece como física —trazas que se curvan, se ramifican y se disipan—, nunca como neón decorativo. La composición prefiere el vacío, las reglas capilares y una sola anomalía luminosa por pantalla.
 
 **Key Characteristics:**
@@ -255,16 +257,18 @@ Todo es recto: radios de 0px, reglas de 1px, bordes completos cuando existen. La
 ## Components
 
 ### Navigation
-- **Style:** enlaces en Newsreader de 0.85–0.98rem, color `nav-ink`, padding vertical de 0.3rem.
-- **States:** un subrayado cian de 1px crece desde la izquierda con `scaleX` en hover/focus. No hay fondo, borde ni píldora.
-- **Mobile:** retícula 3×2 centrada; sin toggle, sin panel.
+- **Style:** fila principal con las seis primarias en Newsreader de 0.85–0.98rem; línea secundaria con las cuatro restantes en mono de 0.7rem, mayúsculas y color `umbral-muted`, separada por una hairline. Sin fondo, borde ni píldora.
+- **States:** un subrayado cian de 1px crece desde la izquierda con `scaleX` en hover/focus. La sección activa usa Trace Cyan.
+- **Mobile:** las primarias se envuelven en dos o tres filas; las secundarias en una línea aparte; cada enlace tiene 44px de alto.
 
 ### Section rail
-- **Estructura:** una sola lista de las 9 secciones. En escritorio (`>=1280px`) es un rail fijo a la derecha, sobre una columna de 1px implícita; por debajo, se convierte en un índice al pie del contenido.
+- **Estructura:** una sola lista de las 10 secciones, agrupadas en seis primarias y cuatro secundarias con un divisor de 1px. En escritorio (`>=1280px`) es un rail fijo a la derecha; por debajo, un índice al pie.
+- **Nombres:** a partir de 1440px los nombres están siempre visibles junto al sigilo. Entre 1280 y 1439px el rail vuelve al sigilo y muestra el nombre en hover/focus/activo.
+- **Índice compacto:** debajo de 1440px, un `<details>` “Índice” en la parte superior de las interiores permite saltar a cualquiera de las diez secciones sin depender del pie.
 - **Sigilo:** cada enlace usa el mismo `.sigil` y el mismo glifo de `_data/navigation.yml` que el título.
-- **Estados:** el nombre aparece a la izquierda en hover/focus; la sección activa pasa a Trace Cyan y recibe `aria-current`.
-- **Accesibilidad:** los glifos son `aria-hidden`; el enlace tiene `aria-label` con el nombre de la sección. No se duplica la lista en el DOM.
-- **Móvil:** retícula de 2 columnas, 44px de alto por enlace; nunca es una navbar con caja.
+- **Estados:** la sección activa pasa a Trace Cyan y recibe `aria-current`; las secundarias son más silenciosas.
+- **Accesibilidad:** los glifos son `aria-hidden`; el enlace tiene `aria-label` con el nombre y `title` con la descripción. Los enlaces tienen 44px de alto en móvil.
+- **Móvil:** retícula de 2 columnas; nunca es una navbar con caja.
 
 **The One Rail Rule.** El rail no compite con la página: es una puerta lateral, no un menú. Si la sección actual no se puede reconocer, el rail falló.
 
@@ -273,7 +277,7 @@ Todo es recto: radios de 0px, reglas de 1px, bordes completos cuando existen. La
 - **Cómo:** `@view-transition { navigation: auto; }`; el título y su línea se transforman de `CENIZAS` al título de la sección en 0.55s.
 - **Fallback:** sin View Transitions, la navegación es instantánea y normal.
 - **Reduced motion:** las animaciones de `::view-transition-*` se anulan.
-- **Alcance:** solo el paso home → sección. No se usa para volver atrás ni para cada link interno.
+- **Alcance real:** el morph corre en toda navegación que comparta `.page-title`; el paso home → sección es el caso principal. Pendiente: acotarlo si el morph global distrae.
 
 **The Crossing Rule.** El umbral no es una portada que se abandona: es la misma línea que se convierte en la cabecera de la sección.
 

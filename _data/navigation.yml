@@ -1,5 +1,6 @@
 # Fuente única de navegación. El orden de esta lista es el orden visible.
-# primary: aparece en el hero de la home, en "Umbrales" y como subconjunto en el 404.
+# primary: aparece en la fila principal del hero y en la primera mitad del rail.
+# Las demás van en la línea secundaria del hero y en la segunda mitad del rail.
 # detail_prefixes: prefijos de URL que resuelven el botón "volver" a esta sección.
 
 - name: Poemas

@@ -9,6 +9,7 @@ main_class: umbral-main
 ---
 
 {% assign primary_nav = site.data.navigation | where: "primary", true %}
+{% assign secondary_nav = site.data.navigation | where: "primary", false %}
 
 <div markdown="0">
   <a class="umbral-skip" href="#archivo">Saltar al contenido</a>
@@ -28,11 +29,18 @@ main_class: umbral-main
 
   <div class="umbral__foot">
     <nav class="umbral__nav" aria-label="Secciones del sitio">
-      {% for item in primary_nav %}
-        <a href="{{ item.url | relative_url }}">{{ item.name }}</a>
-      {% endfor %}
+      <div class="umbral__nav-primary">
+        {% for item in primary_nav %}
+          <a href="{{ item.url | relative_url }}" title="{{ item.description | escape }}">{{ item.name }}</a>
+        {% endfor %}
+      </div>
+      <div class="umbral__nav-secondary">
+        {% for item in secondary_nav %}
+          <a href="{{ item.url | relative_url }}" title="{{ item.description | escape }}">{{ item.name }}</a>
+        {% endfor %}
+      </div>
     </nav>
-    <a class="umbral__descent" href="#archivo" data-mobile-target="rastro">
+    <a class="umbral__descent" href="#archivo">
       <span>Descender</span>
       <svg width="12" height="26" viewBox="0 0 12 26" fill="none" aria-hidden="true" focusable="false">
         <path d="M6 0v24M1 19l5 5 5-5" stroke="currentColor" stroke-width="1"/>
@@ -98,24 +106,8 @@ main_class: umbral-main
 
 {% include archivo.html %}
 
-<section class="umbral-exits" aria-labelledby="umbral-exits-title">
-  <h2 id="umbral-exits-title">Umbrales</h2>
-  <ul class="umbral-exits__list">
-    {% for item in primary_nav %}
-      <li class="umbral-exits__item">
-        <a href="{{ item.url | relative_url }}">
-          <span class="umbral-exits__glyph sigil sigil--{{ item.sigil }}" aria-hidden="true"><span class="sigil__glyph">{{ item.glyph }}</span></span>
-          <span class="umbral-exits__name">{{ item.name }}</span>
-          <span class="umbral-exits__desc">{{ item.description }}</span>
-        </a>
-      </li>
-    {% endfor %}
-  </ul>
-
-</section>
-
 <footer class="umbral-foot">
-  <p>KNDL 000 · <span translate="no">archivo en estado umbral</span></p>
+  <p>KNDL 000 · <span translate="no">archivo de trazas</span></p>
   <a href="{{ site.baseurl }}/vestigios/" class="umbral-foot__vestigio">Vestigios</a>
 </footer>
 

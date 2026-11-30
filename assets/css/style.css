@@ -1163,109 +1163,172 @@ main {
 }
 
 .poemas-index-lede {
+  max-width: 58ch;
+  margin: 0 0 0.75rem;
   font-family: var(--font-serif);
   font-size: 1.12rem;
   font-style: italic;
-  color: #8a8278;
-  margin: 0 0 1.85rem;
-  letter-spacing: 0.03em;
   line-height: 1.45;
+  color: var(--umbral-dim);
 }
 
-.poemas-index__month {
-  margin-bottom: 1.85rem;
-}
-
-.poemas-index__month:not(:last-child) {
-  padding-bottom: 1.65rem;
-  border-bottom: 1px solid rgba(255, 255, 255, 0.055);
-}
-
-.poemas-index__month-label {
-  font-family: var(--font-serif);
-  font-size: clamp(0.95rem, 2.4vw, 1.15rem);
-  font-weight: 600;
-  letter-spacing: 0.14em;
+.poemas-index__count {
+  margin: 0 0 2rem;
+  font-family: var(--font-mono);
+  font-size: 0.7rem;
+  letter-spacing: 0.12em;
   text-transform: uppercase;
-  color: #7d7368;
-  margin: 0 0 0.85rem;
-  padding: 0 0 0.35rem;
-  border: none;
-  border-bottom: 1px solid #2c2c2c;
+  color: var(--umbral-faint);
 }
 
 .poemas-index__list {
-  list-style: none;
-  margin: 0;
-  padding: 0;
-  display: flex;
-  flex-direction: column;
-  gap: 0.2rem;
+  border-top: 1px solid var(--umbral-rule-faint);
 }
 
-.poemas-index__row {
-  display: flex;
-  align-items: center;
-  gap: 0.65rem 1rem;
-  padding: 0.42rem 0.4rem;
-  margin: 0 -0.4rem;
-  border-radius: 6px;
+.poemas-index__entry {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  gap: 0.35rem 1.5rem;
+  padding: 1.25rem 0;
+  border-bottom: 1px solid var(--umbral-rule-faint);
+}
+
+.poemas-index__link {
+  grid-column: 1;
+  display: grid;
+  gap: 0.35rem;
+  min-height: 44px;
+  color: inherit;
   text-decoration: none;
-  color: #d4ccc0;
-  transition: background 0.18s ease, color 0.18s ease;
-}
-
-.poemas-index__row:hover {
-  background: rgba(255, 255, 255, 0.045);
-  color: #f0ebe4;
-}
-
-.poemas-index__thumb-wrap {
-  flex-shrink: 0;
-  line-height: 0;
-}
-
-.poemas-index__thumb {
-  display: block;
-  width: 48px;
-  height: 48px;
-  object-fit: cover;
-  border-radius: 5px;
-  border: 1px solid rgba(255, 255, 255, 0.09);
-  box-shadow: 0 2px 12px rgba(0, 0, 0, 0.35);
-}
-
-.poemas-index__day {
-  font-family: var(--font-sans);
-  font-size: 0.76rem;
-  font-weight: 600;
-  font-variant-numeric: tabular-nums;
-  color: #5a5755;
-  min-width: 1.75rem;
-  flex-shrink: 0;
-}
-
-.poemas-index__title-wrap {
-  flex: 1;
-  min-width: 0;
-  display: flex;
-  flex-wrap: wrap;
-  align-items: baseline;
-  gap: 0 0.25rem;
 }
 
 .poemas-index__title {
   font-family: var(--font-serif);
-  font-size: 1.22rem;
+  font-size: 1.18rem;
   font-weight: 500;
-  letter-spacing: 0.02em;
+  line-height: 1.2;
+  color: var(--umbral-ink);
+  transition: color 0.2s ease;
 }
 
-.poemas-index__series {
-  font-family: var(--font-sans);
-  font-size: 0.8rem;
-  font-weight: 400;
-  color: #6d6560;
+.poemas-index__trace {
+  max-width: 58ch;
+  display: -webkit-box;
+  -webkit-line-clamp: 2;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+  font-family: var(--font-serif);
+  font-size: 0.98rem;
+  font-style: italic;
+  line-height: 1.45;
+  color: var(--umbral-dim);
+}
+
+.poemas-index__date {
+  grid-column: 2;
+  grid-row: 1 / span 2;
+  padding-top: 0.2rem;
+  font-family: var(--font-mono);
+  font-size: 0.7rem;
+  letter-spacing: 0.04em;
+  line-height: 1.4;
+  color: var(--umbral-faint);
+  white-space: nowrap;
+}
+
+.poemas-index__link:hover .poemas-index__title,
+.poemas-index__link:focus-visible .poemas-index__title,
+.poemas-index__series-link:hover .poemas-index__series-name,
+.poemas-index__series-link:focus-visible .poemas-index__series-name {
+  color: var(--umbral-trace);
+}
+
+.poemas-index__entry--series {
+  display: block;
+}
+
+.poemas-index__series-head {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 1rem;
+  margin-bottom: 0.9rem;
+}
+
+.poemas-index__series-label {
+  font-family: var(--font-mono);
+  font-size: 0.7rem;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: var(--umbral-muted);
+  text-decoration: none;
+}
+
+.poemas-index__series-label:hover,
+.poemas-index__series-label:focus-visible {
+  color: var(--umbral-trace);
+}
+
+.poemas-index__series-list {
+  display: grid;
+  gap: 1rem;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.poemas-index__series-item {
+  display: grid;
+  grid-template-columns: 1.4rem minmax(0, 1fr);
+  gap: 0.75rem;
+  align-items: start;
+}
+
+.poemas-index__series-part {
+  padding-top: 0.2rem;
+  font-family: var(--font-mono);
+  font-size: 0.7rem;
+  letter-spacing: 0.04em;
+  color: var(--umbral-faint);
+}
+
+.poemas-index__series-link {
+  display: grid;
+  gap: 0.3rem;
+  min-height: 44px;
+  color: inherit;
+  text-decoration: none;
+}
+
+.poemas-index__series-name {
+  font-family: var(--font-serif);
+  font-size: 1.05rem;
+  line-height: 1.25;
+  color: var(--umbral-ink);
+  transition: color 0.2s ease;
+}
+
+@media (max-width: 600px) {
+  .poemas-index__entry {
+    grid-template-columns: 1fr;
+    gap: 0.25rem;
+  }
+
+  .poemas-index__date {
+    grid-column: 1;
+    grid-row: auto;
+    order: -1;
+    padding-top: 0;
+  }
+
+  .poemas-index__series-head {
+    flex-direction: column;
+    gap: 0.25rem;
+  }
+
+  .poemas-index__series-item {
+    grid-template-columns: 1.2rem minmax(0, 1fr);
+  }
 }
 
 /* Vestigios — refactor de estilos inline de vestigios/index.md */
@@ -4205,7 +4268,7 @@ body.umbral-page :focus-visible {
   background: var(--umbral-ink);
   color: var(--umbral-bg);
   font-family: var(--font-mono);
-  font-size: 0.68rem;
+  font-size: 0.7rem;
   letter-spacing: 0.08em;
   text-decoration: none;
   transition: transform 0.25s cubic-bezier(0.16, 1, 0.3, 1);
@@ -4379,12 +4442,31 @@ body.umbral-page #art.umbral__chamber {
 }
 
 .umbral__nav {
+  display: grid;
+  gap: 0.55rem;
+  margin: 0;
+  text-align: center;
+}
+
+.umbral__nav-primary,
+.umbral__nav-secondary {
   display: flex;
   flex-wrap: wrap;
   justify-content: center;
   gap: 0.2rem 1.5rem;
-  margin: 0;
-  text-align: center;
+}
+
+.umbral__nav-secondary {
+  padding-top: 0.55rem;
+  border-top: 1px solid var(--umbral-rule-faint);
+}
+
+.umbral__nav .umbral__nav-secondary a {
+  font-family: var(--font-mono);
+  font-size: 0.7rem;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  color: var(--umbral-muted);
 }
 
 .umbral__nav a {
@@ -4999,7 +5081,7 @@ body.umbral-page .archivo__link:focus-visible .archivo__lead {
   border-top: 1px solid var(--umbral-rule);
   font-family: var(--font-mono);
   font-size: 0.7rem;
-  letter-spacing: 0.14em;
+  letter-spacing: 0.08em;
   text-transform: uppercase;
   color: var(--umbral-faint);
 }
@@ -5078,7 +5160,7 @@ body.umbral-page .archivo__link:focus-visible .archivo__lead {
   .umbral-foot {
     flex-direction: column;
     gap: 0.75rem;
-    letter-spacing: 0.1em;
+    letter-spacing: 0.06em;
   }
 
   .umbral-foot p {
@@ -12341,8 +12423,8 @@ body.reading-rizoma .expediente__apparatus-details:not([open]) > .expediente__ap
 .rizoma-apariciones__label {
   margin: 0 0 0.75rem;
   font-family: var(--font-mono);
-  font-size: 0.68rem;
-  letter-spacing: 0.14em;
+  font-size: 0.7rem;
+  letter-spacing: 0.12em;
   text-transform: uppercase;
   color: var(--umbral-muted);
 }
@@ -12371,8 +12453,8 @@ body.reading-rizoma .expediente__apparatus-details:not([open]) > .expediente__ap
   display: block;
   margin-top: 0.15rem;
   font-family: var(--font-mono);
-  font-size: 0.62rem;
-  letter-spacing: 0.06em;
+  font-size: 0.7rem;
+  letter-spacing: 0.04em;
   color: var(--umbral-faint);
 }
 
@@ -12383,4 +12465,139 @@ body.reading-rizoma .expediente__apparatus-details:not([open]) > .expediente__ap
   font-style: italic;
   line-height: 1.45;
   color: var(--umbral-dim);
+}
+
+
+/* --- Navegación: nombres en el rail y índice compacto --------------------- */
+
+.archive-rail__divider {
+  display: none;
+}
+
+.top-index {
+  display: none;
+  width: max-content;
+  max-width: 100%;
+  margin: 0 0 1.5rem auto;
+}
+
+.top-index summary {
+  cursor: pointer;
+  list-style: none;
+  font-family: var(--font-mono);
+  font-size: 0.7rem;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: var(--umbral-muted);
+}
+
+.top-index summary::-webkit-details-marker {
+  display: none;
+}
+
+.top-index summary::after {
+  content: " +";
+  color: var(--umbral-trace);
+}
+
+.top-index[open] summary::after {
+  content: " −";
+}
+
+.top-index[open] summary {
+  color: var(--umbral-trace);
+}
+
+.top-index nav {
+  margin-top: 0.75rem;
+  padding-top: 0.75rem;
+  border-top: 1px solid var(--umbral-rule-faint);
+}
+
+.top-index ul {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 0.25rem 1.5rem;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.top-index a {
+  display: flex;
+  align-items: baseline;
+  gap: 0.45rem;
+  min-height: 44px;
+  padding: 0.25rem 0;
+  font-family: var(--font-serif);
+  font-size: 0.95rem;
+  color: var(--umbral-dim);
+  text-decoration: none;
+}
+
+.top-index a:hover,
+.top-index a:focus-visible {
+  color: var(--umbral-ink);
+}
+
+@media (max-width: 1439px) {
+  .top-index {
+    display: block;
+  }
+}
+
+@media (max-width: 600px) {
+  .top-index {
+    width: 100%;
+  }
+
+  .top-index ul {
+    grid-template-columns: 1fr;
+  }
+}
+
+@media (min-width: 1440px) {
+  .archive-rail__link {
+    justify-content: flex-start;
+    gap: 0.45rem;
+    min-height: 30px;
+  }
+
+  .archive-rail__name {
+    position: static;
+    opacity: 1;
+    transform: none;
+    background: transparent;
+    padding: 0;
+    font-family: var(--font-mono);
+    font-size: 0.7rem;
+    letter-spacing: 0.04em;
+    color: var(--umbral-muted);
+    white-space: nowrap;
+  }
+
+  .archive-rail__link.is-active .archive-rail__name,
+  .archive-rail__link:hover .archive-rail__name,
+  .archive-rail__link:focus-visible .archive-rail__name {
+    color: var(--umbral-trace);
+  }
+
+  .archive-rail__divider {
+    display: block;
+    height: 1px;
+    margin: 0.55rem 0;
+    background: var(--umbral-rule-faint);
+  }
+
+  .archive-rail__item--secondary .archive-rail__link {
+    color: var(--umbral-faint);
+  }
+}
+
+@media (max-width: 768px) {
+  .umbral__nav a {
+    display: inline-flex;
+    align-items: center;
+    min-height: 44px;
+  }
 }
