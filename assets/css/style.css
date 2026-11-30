@@ -12601,3 +12601,28 @@ body.reading-rizoma .expediente__apparatus-details:not([open]) > .expediente__ap
     min-height: 44px;
   }
 }
+
+/* Navegación: jerarquía de dos niveles */
+.umbral__nav {
+  gap: 0.65rem;
+}
+
+.umbral__nav-primary {
+  gap: 0.2rem 1.75rem;
+}
+
+.umbral__nav-primary a {
+  font-size: clamp(1.15rem, 1.7vw, 1.4rem);
+  line-height: 1.12;
+  letter-spacing: 0.02em;
+}
+
+@media (max-width: 600px) {
+  .umbral__nav-primary {
+    gap: 0.2rem 1rem;
+  }
+
+  .umbral__nav-primary a {
+    font-size: clamp(1.05rem, 5vw, 1.25rem);
+  }
+}
