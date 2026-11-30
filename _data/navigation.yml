@@ -1,6 +1,8 @@
 # Fuente única de navegación. El orden de esta lista es el orden visible.
 # primary: aparece en la fila principal del hero y en la primera mitad del rail.
 # Las demás van en la línea secundaria del hero y en la segunda mitad del rail.
+# hidden: la página sigue viva y accesible por URL, pero no aparece en menús,
+# rail, índice compacto ni 404.
 # detail_prefixes: prefijos de URL que resuelven el botón "volver" a esta sección.
 
 - name: Poemas
@@ -46,7 +48,7 @@
   glyph: "◊"
   sigil: codigo
   description: "Código como expresión, desfasado y algo inútil."
-  primary: true
+  primary: false
   detail_prefixes:
     - /codigo/
 
@@ -55,7 +57,7 @@
   glyph: "⎔"
   sigil: dispositivos
   description: "Plugins, VST, visuales y herramientas."
-  primary: true
+  primary: false
   detail_prefixes:
     - /dispositivos/
 
@@ -65,6 +67,7 @@
   sigil: diario
   description: "Anotaciones, recorridos, pensamientos sueltos."
   primary: false
+  hidden: true
   detail_prefixes:
     - /diario/
     - /2024/
@@ -90,6 +93,7 @@
   sigil: musica
   description: "Ecos, mezclas y dispositivos sonoros."
   primary: false
+  hidden: true
   detail_prefixes:
     - /musica/
 

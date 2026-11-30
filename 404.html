@@ -8,7 +8,7 @@ noindex: true
   <p>“Lo que buscas no está aquí. O tal vez nunca estuvo.”</p>
 </blockquote>
 
-{% assign all_nav = site.data.navigation %}
+{% assign all_nav = site.data.navigation | where_exp: "item", "item.hidden != true" %}
 
 <div class="error-page">
   <p class="error-page__message">

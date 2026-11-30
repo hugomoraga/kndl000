@@ -6,6 +6,7 @@
   </span>
   <ul class="archive-rail__list">
     {%- for item in site.data.navigation -%}
+      {%- unless item.hidden -%}
       {%- if item.primary == false and _secondary_started == false -%}
         {%- assign _secondary_started = true -%}
         <li class="archive-rail__divider" aria-hidden="true"></li>
@@ -38,6 +39,7 @@
           <span class="archive-rail__name">{{ item.name }}</span>
         </a>
       </li>
+      {%- endunless -%}
     {%- endfor -%}
   </ul>
 </nav>

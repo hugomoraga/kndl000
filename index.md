@@ -8,8 +8,8 @@ body_class: umbral-page
 main_class: umbral-main
 ---
 
-{% assign primary_nav = site.data.navigation | where: "primary", true %}
-{% assign secondary_nav = site.data.navigation | where: "primary", false %}
+{% assign primary_nav = site.data.navigation | where_exp: "item", "item.primary and item.hidden != true" %}
+{% assign secondary_nav = site.data.navigation | where_exp: "item", "item.primary != true and item.hidden != true" %}
 
 <div markdown="0">
   <a class="umbral-skip" href="#archivo">Saltar al contenido</a>

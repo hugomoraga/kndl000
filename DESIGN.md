@@ -257,12 +257,12 @@ Todo es recto: radios de 0px, reglas de 1px, bordes completos cuando existen. La
 ## Components
 
 ### Navigation
-- **Style:** fila principal con las seis primarias en Newsreader de 0.85–0.98rem; línea secundaria con las cuatro restantes en mono de 0.7rem, mayúsculas y color `umbral-muted`, separada por una hairline. Sin fondo, borde ni píldora.
+- **Style:** fila principal con las cuatro primarias —Poemas, Imaginario, Rastros, Melange— en Newsreader de 0.85–0.98rem; línea secundaria con Código, Dispositivos, Vestigios y Rizoma en mono de 0.7rem, mayúsculas y color `umbral-muted`, separada por una hairline. Sin fondo, borde ni píldora. Diario y Música quedan fuera del menú.
 - **States:** un subrayado cian de 1px crece desde la izquierda con `scaleX` en hover/focus. La sección activa usa Trace Cyan.
 - **Mobile:** las primarias se envuelven en dos o tres filas; las secundarias en una línea aparte; cada enlace tiene 44px de alto.
 
 ### Section rail
-- **Estructura:** una sola lista de las 10 secciones, agrupadas en seis primarias y cuatro secundarias con un divisor de 1px. En escritorio (`>=1280px`) es un rail fijo a la derecha; por debajo, un índice al pie.
+- **Estructura:** una sola lista de las ocho secciones visibles, agrupadas en cuatro primarias y cuatro secundarias con un divisor de 1px. Diario y Música quedan fuera del rail; sus páginas siguen vivas por URL. En escritorio (`>=1280px`) es un rail fijo a la derecha; por debajo, un índice al pie.
 - **Nombres:** a partir de 1440px los nombres están siempre visibles junto al sigilo. Entre 1280 y 1439px el rail vuelve al sigilo y muestra el nombre en hover/focus/activo.
 - **Índice compacto:** debajo de 1440px, un `<details>` “Índice” en la parte superior de las interiores permite saltar a cualquiera de las diez secciones sin depender del pie.
 - **Sigilo:** cada enlace usa el mismo `.sigil` y el mismo glifo de `_data/navigation.yml` que el título.
@@ -270,7 +270,7 @@ Todo es recto: radios de 0px, reglas de 1px, bordes completos cuando existen. La
 - **Accesibilidad:** los glifos son `aria-hidden`; el enlace tiene `aria-label` con el nombre y `title` con la descripción. Los enlaces tienen 44px de alto en móvil.
 - **Móvil:** retícula de 2 columnas; nunca es una navbar con caja.
 
-**The One Rail Rule.** El rail no compite con la página: es una puerta lateral, no un menú. Si la sección actual no se puede reconocer, el rail falló.
+**The One Rail Rule.** El rail no compite con la página: es una puerta lateral, no un menú. Si la sección actual no se puede reconocer, el rail falló. Excepción editorial: Diario y Música no aparecen en el rail; en esas páginas el botón de volver resuelve la sección.
 
 ### Umbral continuo
 - **Qué:** la home y la cabecera de cada sección comparten `view-transition-name: umbral-title`.

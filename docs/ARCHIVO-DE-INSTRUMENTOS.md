@@ -41,12 +41,15 @@ es la lectura de esa propiedad.
 
 ## Navegación
 
-Un solo modelo: **seis primarias y cuatro secundarias**.
+Un solo modelo: **cuatro primarias y cuatro secundarias**. Diario y Música
+quedan fuera del menú.
 
-- Seis primarias: Poemas, Imaginario, Rastros, Melange, Código, Dispositivos.
-- Cuatro secundarias: Diario, Vestigios, Música, Rizoma.
-- En el home, las seis primarias van en la fila del hero; las cuatro secundarias
-  debajo de una hairline, más silenciosas.
+- Cuatro primarias: Poemas, Imaginario, Rastros, Melange.
+- Cuatro secundarias: Código, Dispositivos, Vestigios, Rizoma.
+- Fuera del menú: Diario y Música. Sus páginas siguen vivas y accesibles por
+  URL, pero no aparecen en el home, el rail, el índice compacto ni el 404.
+- En el home, las cuatro primarias van en la fila del hero; las cuatro
+  secundarias debajo de una hairline, más silenciosas.
 - En el rail, los nombres están presentes; el rail no es solo sigilos.
 - En móvil, un índice compacto con `<details>` además del rail al final.
 
@@ -61,8 +64,9 @@ Un solo modelo: **seis primarias y cuatro secundarias**.
 ## Estado
 
 - **Poemas**: índice de voz implementado.
-- **Navegación**: seis primarias + cuatro secundarias implementado; rail con
-  nombres a partir de 1440px e índice compacto debajo de 1440px.
+- **Navegación**: cuatro primarias + cuatro secundarias implementado; Diario y
+  Música fuera del menú. Rail con nombres a partir de 1440px e índice compacto
+  debajo de 1440px.
 - **Resto de las secciones**: contratos definidos, implementación pendiente.
 
 ## Referencias
