@@ -6,7 +6,7 @@ sigil: poemas
 body_class: reading-poemas
 main_class: reading-main
 back: false
-description: "Archivo de poemas — KNDL 000. Versos breves, simbólicos, fragmentarios. Voz que se deshace."
+description: "Archivo de poemas — CENIZAS. Versos breves, simbólicos, fragmentarios. Voz que se deshace."
 ---
 
 {%- comment -%}

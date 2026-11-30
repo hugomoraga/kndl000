@@ -1,4 +1,6 @@
-# Bitácora KNDL
+# CENIZAS
+
+Sitio público de Kundala (antes KNDL 000): poemas, imágenes, rastros, código y dispositivos.
 
 Este repositorio contiene un blog minimalista basado en [Jekyll](https://jekyllrb.com/) y Markdown preparado para GitHub Pages.
 
@@ -51,7 +53,7 @@ Accede al panel de administración en `/admin/` para gestionar el contenido usan
 
 1. Navega a `https://kundala000.com/admin/`.
 2. Haz clic en **"Sign In with Token"**.
-3. Genera un [Personal Access Token (PAT)](https://github.com/settings/tokens/new?scopes=repo&description=KNDL+CMS) con scope `repo`.
+3. Genera un [Personal Access Token (PAT)](https://github.com/settings/tokens/new?scopes=repo&description=CENIZAS+CMS) con scope `repo`.
 4. Pega el token y entra.
 5. Las 11 colecciones aparecen en la barra lateral. Edita, crea o elimina contenido.
 

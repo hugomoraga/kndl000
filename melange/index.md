@@ -6,7 +6,7 @@ sigil: melange
 body_class: reading-melange
 main_class: reading-main
 back: false
-description: "Cuaderno de campo. Notas sueltas, fechas aproximadas, reportes de travesía — sicodélica. KNDL 000."
+description: "Cuaderno de campo. Notas sueltas, fechas aproximadas, reportes de travesía — sicodélica. CENIZAS."
 nav: true
 nav_order: 6
 ---

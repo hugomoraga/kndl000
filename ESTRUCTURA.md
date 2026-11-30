@@ -1,4 +1,4 @@
-# Estructura del Proyecto KNDL 000
+# Estructura del Proyecto CENIZAS
 
 ## 📁 Organización de Directorios
 

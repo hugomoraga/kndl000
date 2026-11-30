@@ -12,7 +12,7 @@ Lectoras y lectores de poesía, arte y crítica técnica; pares que llegan desde
 
 ## Product Purpose
 
-KNDL 000 es un archivo creativo personal y un laboratorio: reúne poemas, imágenes, rastros, reportes, código y dispositivos bajo una misma sensibilidad. Su éxito es que alguien atraviese la portada, encuentre una pieza que le concierna y siga leyendo o explorando.
+CENIZAS es el sitio público de Kundala: un archivo creativo personal y un laboratorio: reúne poemas, imágenes, rastros, reportes, código y dispositivos bajo una misma sensibilidad. Su éxito es que alguien atraviese la portada, encuentre una pieza que le concierna y siga leyendo o explorando.
 
 ## Positioning
 
@@ -39,7 +39,7 @@ No es un blog de autor ni un portafolio de servicios: es una membrana entre arte
 
 ## Brand Commitments
 
-- Nombre: KNDL 000 / C.E.N.I.Z.A.S como umbral de la portada.
+- Nombre: CENIZAS. Kundala firma el archivo; KNDL 000 queda como alias histórico.
 - Imaginario es el nombre de la sección de imágenes y medios; sustituye a “Visual”.
 - Estética fijada por el usuario: minimalista, sobria, oscura y algo psicodélica.
 - Debe dar la impresión de que el arte se funde con la tecnología y de que se entra a un estado umbral.

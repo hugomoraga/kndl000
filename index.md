@@ -1,7 +1,7 @@
 ---
 layout: default
 title: Inicio
-description: "Archivo creativo de KNDL 000: poemas, imágenes, rastros, código y dispositivos en estado umbral."
+description: "CENIZAS — sitio de Kundala: poemas, imágenes, rastros, código y dispositivos en estado umbral."
 nav: true
 nav_order: 1
 body_class: umbral-page
@@ -107,7 +107,7 @@ main_class: umbral-main
 {% include archivo.html %}
 
 <footer class="umbral-foot">
-  <p>KNDL 000 · <span translate="no">archivo de trazas</span></p>
+  <p>CENIZAS · <span translate="no">archivo de trazas</span></p>
   <a href="{{ site.baseurl }}/vestigios/" class="umbral-foot__vestigio">Vestigios</a>
 </footer>
 

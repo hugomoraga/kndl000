@@ -5,7 +5,7 @@ symbol: "⏚"
 sigil: vestigios
 body_class: interior-page vestigios-page section-index
 back: false
-description: "Lo que queda después. Objetos encontrados. Textos incompletos. Archivo de lo que persiste. — KNDL 000"
+description: "Lo que queda después. Objetos encontrados. Textos incompletos. Archivo de lo que persiste. — CENIZAS"
 ---
 
 > *Lo que queda después. Objetos encontrados. Textos incompletos. Archivo de lo que persiste.*

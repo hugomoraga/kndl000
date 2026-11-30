@@ -1,7 +1,7 @@
 {
   "name": "kndl000",
   "version": "1.0.0",
-  "description": "Bitácora KNDL 000 — blog minimalista en Jekyll con CMS propio.",
+  "description": "CENIZAS — sitio de Kundala en Jekyll con CMS propio.",
   "private": true,
   "scripts": {
     "build": "bundle exec jekyll build",
@@ -14,6 +14,6 @@
     "@kndl/umbral-vision": "^0.1.0"
   },
   "keywords": [],
-  "author": "KNDL",
+  "author": "Kundala",
   "license": "ISC"
 }

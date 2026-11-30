@@ -1,5 +1,5 @@
 ---
-name: KNDL 000
+name: CENIZAS
 description: Archivo creativo en estado umbral — una cámara de niebla donde texto, imagen y código se condensan.
 colors:
   chamber-black: "#060708"
@@ -157,15 +157,15 @@ components:
 
 ---
 
-# Design System: KNDL 000
+# Design System: CENIZAS
 
 ## Overview
 
 **Creative North Star: "La cámara de niebla"**
 
-KNDL 000 se comporta como un instrumento científico antiguo encendido en una habitación oscura. La portada no es una landing: es una cámara de niebla donde las señales invisibles —un poema, una imagen, una rutina de código— se condensan en trazas visibles. El fondo casi negro, la línea umbral de 1px y el canvas generativo hacen el trabajo; la interfaz se retira.
+CENIZAS se comporta como un instrumento científico antiguo encendido en una habitación oscura. La portada no es una landing: es una cámara de niebla donde las señales invisibles —un poema, una imagen, una rutina de código— se condensan en trazas visibles. El fondo casi negro, la línea umbral de 1px y el canvas generativo hacen el trabajo; la interfaz se retira.
 
-La cámara de niebla es el instrumento de entrada, no el edificio: KNDL es un archivo de instrumentos donde cada sección mide una propiedad distinta. Ver `docs/ARCHIVO-DE-INSTRUMENTOS.md`.
+La cámara de niebla es el instrumento de entrada, no el edificio: CENIZAS es un archivo de instrumentos donde cada sección mide una propiedad distinta. Ver `docs/ARCHIVO-DE-INSTRUMENTOS.md`.
 
 La voz es editorial y sobria, pero el mecanismo está a la vista. La serif carga el pensamiento; la mono mide y fecha; el canvas produce el fenómeno. Lo psicodélico aparece como física —trazas que se curvan, se ramifican y se disipan—, nunca como neón decorativo. La composición prefiere el vacío, las reglas capilares y una sola anomalía luminosa por pantalla.
 

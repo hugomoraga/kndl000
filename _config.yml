@@ -1,9 +1,9 @@
 # Minimal Jekyll configuration for GitHub Pages
 
 # Site settings
-title: "KNDL 000"
-description: "Fragments on technology, art, culture, philosophy — and the quiet noise of life."
-author: "KNDL"
+title: "CENIZAS"
+description: "CENIZAS — sitio de Kundala: poemas, imágenes, rastros, código y dispositivos en estado umbral."
+author: "Kundala"
 baseurl: ""
 url: "https://cenizas.quicio.org"
 repository: "hugomoraga/kndl000"

@@ -1,4 +1,4 @@
-# Identidad Visual — KNDL 000
+# Identidad Visual — CENIZAS
 
 > **Estado:** este documento describe la identidad anterior a la portada “cámara de niebla”, al rediseño de Código y a Imaginario. El sistema vigente vive en `DESIGN.md`; conserva este archivo como referencia histórica.
 

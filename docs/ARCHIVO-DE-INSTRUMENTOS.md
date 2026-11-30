@@ -1,12 +1,12 @@
 ---
-title: "Archivo de instrumentos — modelo de KNDL 000"
+title: "Archivo de instrumentos — modelo de CENIZAS"
 date: 2026-11-30
 estado: vigente
 ---
 
 # Archivo de instrumentos
 
-KNDL 000 no es una sola cámara de niebla. Es un **archivo de instrumentos**: un
+CENIZAS no es una sola cámara de niebla. Es un **archivo de instrumentos**: un
 cuarto oscuro donde cada sección es un detector distinto de la misma materia.
 La cámara de niebla es el primer instrumento, el de la entrada; no es el
 edificio.

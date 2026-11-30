@@ -6,7 +6,7 @@ sigil: musica
 body_class: reading-poemas reading-musica
 main_class: reading-main
 back: false
-description: "Cuaderno de escucha — KNDL 000. Ideas, referencias y máquinas."
+description: "Cuaderno de escucha — CENIZAS. Ideas, referencias y máquinas."
 ---
 
 <div class="musica-cuaderno">

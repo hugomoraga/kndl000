@@ -3,7 +3,7 @@ layout: default
 title: Imaginario
 symbol: "◉"
 sigil: imaginario
-description: "Fotografía, imagen latente y formatos por venir — Imaginario de KNDL 000."
+description: "Fotografía, imagen latente y formatos por venir — Imaginario de CENIZAS."
 body_class: imaginario-surface
 main_class: imaginario-main
 back: false

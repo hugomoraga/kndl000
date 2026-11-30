@@ -1,7 +1,7 @@
 {
   "schemaVersion": 2,
   "generatedAt": "2026-11-06T00:00:00.000Z",
-  "title": "Design System: KNDL 000",
+  "title": "Design System: CENIZAS",
   "extensions": {
     "colorMeta": {
       "chamber-black": {
@@ -556,7 +556,7 @@
   ],
   "narrative": {
     "northStar": "La cámara de niebla",
-    "overview": "KNDL 000 se comporta como un instrumento científico antiguo encendido en una habitación oscura. La portada no es una landing: es una cámara de niebla donde las señales invisibles —un poema, una imagen, una rutina de código— se condensan en trazas visibles. El fondo casi negro, la línea umbral de 1px y el canvas generativo hacen el trabajo; la interfaz se retira. La voz es editorial y sobria, pero el mecanismo está a la vista. La serif carga el pensamiento; la mono mide y fecha; el canvas produce el fenómeno. Lo psicodélico aparece como física —trazas que se curvan, se ramifican y se disipan—, nunca como neón decorativo.",
+    "overview": "CENIZAS se comporta como un instrumento científico antiguo encendido en una habitación oscura. La portada no es una landing: es una cámara de niebla donde las señales invisibles —un poema, una imagen, una rutina de código— se condensan en trazas visibles. El fondo casi negro, la línea umbral de 1px y el canvas generativo hacen el trabajo; la interfaz se retira. La voz es editorial y sobria, pero el mecanismo está a la vista. La serif carga el pensamiento; la mono mide y fecha; el canvas produce el fenómeno. Lo psicodélico aparece como física —trazas que se curvan, se ramifican y se disipan—, nunca como neón decorativo.",
     "keyCharacteristics": [
       "Cámara oscura full-bleed; el canvas es la materia del hero, no un adorno.",
       "Una línea umbral horizontal corta el título y organiza la página.",

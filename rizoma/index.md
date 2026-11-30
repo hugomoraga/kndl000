@@ -6,7 +6,7 @@ sigil: rizoma
 body_class: reading-poemas reading-rizoma
 main_class: reading-main
 back: false
-description: "Rizoma — exploraciones abiertas de KNDL. Índice generado desde el repositorio de Rizoma."
+description: "Rizoma — exploraciones abiertas de CENIZAS. Índice generado desde el repositorio de Rizoma."
 ---
 
 {% assign rizoma = site.data.rizoma_index %}

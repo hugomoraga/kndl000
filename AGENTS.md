@@ -1,4 +1,6 @@
-# KNDL — instrucciones para agentes
+# CENIZAS — instrucciones para agentes
+
+CENIZAS es el sitio público. Kundala firma el archivo. KNDL 000 es un alias histórico.
 
 Rizoma vive en su propio repositorio (Astro) y se publica en
 `rizoma.quicio.org`. En este repo no está su contenido ni su build: un generator

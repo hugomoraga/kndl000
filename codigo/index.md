@@ -3,7 +3,7 @@ layout: default
 title: Código
 symbol: "◊"
 sigil: codigo
-description: "Código como expresión. Programación desfasada y algo inútil — KNDL 000."
+description: "Código como expresión. Programación desfasada y algo inútil — CENIZAS."
 body_class: codigo-surface
 back: false
 ---

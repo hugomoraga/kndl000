@@ -5,7 +5,7 @@ symbol: "✶"
 sigil: diario
 body_class: interior-page diario-surface section-index
 back: false
-description: "Anotaciones, recorridos, pensamientos sueltos. Bitácora pública de KNDL 000."
+description: "Anotaciones, recorridos, pensamientos sueltos. Bitácora pública de CENIZAS."
 nav: false
 ---
 

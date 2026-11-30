@@ -4,7 +4,7 @@ title: Dispositivos
 symbol: "⎔"
 sigil: dispositivos
 body_class: interior-page section-index atelier-index
-description: "Sistemas, instrumentos y artefactos en construcción — KNDL 000."
+description: "Sistemas, instrumentos y artefactos en construcción — CENIZAS."
 back: false
 hide_title: true
 ---
