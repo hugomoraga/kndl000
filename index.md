@@ -18,11 +18,6 @@ main_class: umbral-main
   <canvas id="art" class="umbral__chamber" role="img" aria-label="Cámara de niebla generativa: trazas de partículas que se condensan en la oscuridad"></canvas>
   <div class="umbral__veil" aria-hidden="true"></div>
 
-  <header class="umbral__bar">
-    <a class="umbral__mark" href="{{ site.baseurl }}/" aria-label="KNDL 000, inicio">KNDL 000</a>
-    <p class="umbral__state" translate="no">Estado umbral</p>
-  </header>
-
   <div class="umbral__stage">
     <h1 class="umbral__title" aria-label="Cenizas">
       <span class="umbral__title-top" aria-hidden="true">CENIZAS</span>
