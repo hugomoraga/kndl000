@@ -62,7 +62,7 @@ kndl000/
 │       │   │   ├── home-collage-carousel.js
 │       │   │   ├── collage-home.js
 │       │   │   ├── nube-palabras.js
-│       │   │   ├── lab-home.js
+│       │   │   ├── archivo-home.js
 │       │   │   ├── infinite-scroll.js
 │       │   │   └── code-runner.js
 │       │   │
@@ -105,7 +105,7 @@ kndl000/
 │   │   ├── figure.html
 │   │   ├── fragmentos-focus.html (eliminado en 006)
 │   │   ├── home-collage.html
-│   │   ├── lab-feed.html
+│   │   ├── archivo.html
 │   │   ├── melange-report-placeholder.html
 │   │   ├── nav-poem.html
 │   │   ├── personal-music-item.html

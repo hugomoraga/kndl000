@@ -1,10 +1,10 @@
 (function () {
   "use strict";
 
-  var elScript = document.getElementById("lab-items");
-  var elRoot = document.getElementById("lab-feed-root");
-  var elBtn = document.getElementById("lab-shuffle");
-  var elStatus = document.getElementById("lab-status");
+  var elScript = document.getElementById("archivo-items");
+  var elRoot = document.getElementById("archivo-pick");
+  var elBtn = document.getElementById("archivo-shuffle");
+  var elStatus = document.getElementById("archivo-status");
   var reducedMotion =
     window.matchMedia &&
     window.matchMedia("(prefers-reduced-motion: reduce)").matches;
@@ -23,7 +23,7 @@
   // de piezas. Así Código no tapa a Poemas ni a Melange.
   var pools = {};
   items.forEach(function (item) {
-    var kind = item.kind != null ? String(item.kind) : "ARCHIVO";
+    var kind = item.kind != null ? String(item.kind) : "Archivo";
     if (!pools[kind]) pools[kind] = [];
     pools[kind].push(item);
   });
@@ -38,6 +38,13 @@
     var d = document.createElement("div");
     d.textContent = s;
     return d.innerHTML;
+  }
+
+  function cleanText(s) {
+    return String(s == null ? "" : s)
+      .replace(/\\+$/g, "")
+      .replace(/\s+/g, " ")
+      .trim();
   }
 
   function pickItem() {
@@ -55,23 +62,33 @@
   }
 
   function render(item) {
-    var text = item.text != null ? String(item.text) : "";
+    var kind = item.kind != null ? String(item.kind) : "Archivo";
+    var title = cleanText(item.text);
+    var lead = cleanText(item.lead);
+    var year = item.year != null ? cleanText(item.year) : "";
     var href = item.href != null ? String(item.href) : "#";
-    var kind = item.kind != null ? String(item.kind) : "ARCHIVO";
 
     elRoot.innerHTML =
-      '<article class="lab-pick">' +
-      '<a class="lab-pick__link" href="' +
+      '<article class="archivo__item">' +
+      '<a class="archivo__link" href="' +
       escapeHtml(href) +
+      '" aria-label="' +
+      escapeHtml(kind + ": " + title) +
       '">' +
-      '<span class="lab-pick__kind" data-kind="' +
+      '<p class="archivo__meta">' +
+      '<span class="archivo__kind" data-kind="' +
       escapeHtml(kind) +
       '">' +
       escapeHtml(kind) +
       "</span>" +
-      '<span class="lab-pick__text">' +
-      escapeHtml(text) +
-      "</span>" +
+      (year ? '<span class="archivo__year">' + escapeHtml(year) + "</span>" : "") +
+      "</p>" +
+      '<h3 class="archivo__piece">' +
+      escapeHtml(title) +
+      "</h3>" +
+      (lead
+        ? '<p class="archivo__lead">' + escapeHtml(lead) + "</p>"
+        : "") +
       "</a>" +
       "</article>";
   }
@@ -81,10 +98,10 @@
     render(item);
     if (elStatus) {
       elStatus.textContent =
-        "Otra muestra: " +
+        "Otra pieza: " +
         String(item.kind || "archivo").toLowerCase() +
         ", " +
-        String(item.text || "") +
+        cleanText(item.text) +
         ".";
     }
   }
@@ -107,7 +124,7 @@
           shuffling = false;
         }, 220);
       });
-    }, 160);
+    }, 180);
   }
 
   render(pickItem());

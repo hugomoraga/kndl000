@@ -11,7 +11,7 @@ main_class: umbral-main
 {% assign primary_nav = site.data.navigation | where: "primary", true %}
 
 <div markdown="0">
-  <a class="umbral-skip" href="#laboratorio">Saltar al contenido</a>
+  <a class="umbral-skip" href="#archivo">Saltar al contenido</a>
 </div>
 
 <div class="umbral" id="umbral">
@@ -32,7 +32,7 @@ main_class: umbral-main
         <a href="{{ item.url | relative_url }}">{{ item.name }}</a>
       {% endfor %}
     </nav>
-    <a class="umbral__descent" href="#laboratorio" data-mobile-target="rastro">
+    <a class="umbral__descent" href="#archivo" data-mobile-target="rastro">
       <span>Descender</span>
       <svg width="12" height="26" viewBox="0 0 12 26" fill="none" aria-hidden="true" focusable="false">
         <path d="M6 0v24M1 19l5 5 5-5" stroke="currentColor" stroke-width="1"/>
@@ -96,7 +96,7 @@ main_class: umbral-main
 
 {% include home-featured.html %}
 
-{% include lab-feed.html %}
+{% include archivo.html %}
 
 <section class="umbral-exits" aria-labelledby="umbral-exits-title">
   <h2 id="umbral-exits-title">Umbrales</h2>
@@ -112,15 +112,6 @@ main_class: umbral-main
     {% endfor %}
   </ul>
 
-  {% assign archive_nav = site.data.navigation | where_exp: "item", "item.primary == false and item.featured != true" %}
-  {% if archive_nav.size > 0 %}
-  <p class="umbral-archive-line">
-    <span class="umbral-archive-line__label">Archivo:</span>
-    {% for item in archive_nav %}
-      <a href="{{ item.url | relative_url }}">{{ item.name }}</a>{% unless forloop.last %}<span class="umbral-archive-line__sep" aria-hidden="true">·</span>{% endunless %}
-    {% endfor %}
-  </p>
-  {% endif %}
 </section>
 
 <footer class="umbral-foot">
@@ -129,7 +120,7 @@ main_class: umbral-main
 </footer>
 
 <noscript>
-  <p class="umbral-noscript">La cámara generativa y el laboratorio requieren JavaScript. La navegación, los poemas, las imágenes y el archivo completo siguen disponibles sin él.</p>
+  <p class="umbral-noscript">La cámara generativa y la muestra del archivo requieren JavaScript. La navegación, los poemas, las imágenes y el archivo completo siguen disponibles sin él.</p>
 </noscript>
 
 <script src="{{ '/assets/js/core/home-descent.js' | relative_url }}" defer></script>

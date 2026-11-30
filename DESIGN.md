@@ -220,10 +220,12 @@ Paleta de cámara: un negro con una pizca de azul, marfil frío para la voz y do
 - **Display** (250, clamp(3.2rem, 9vw, 6rem), 0.82): el título CENIZAS de la portada, cortado por la línea umbral.
 - **Quote** (300 italic, clamp(1.55rem, 3.6vw, 2.8rem), 1.18): la cita del archivo; máxima 24ch.
 - **Headline** (300, clamp(1.8rem, 3vw, 2.5rem), 1.1): Umbrales.
-- **Title** (400, clamp(1.05rem, 1.8vw, 1.35rem), 1.35): el título de la muestra del laboratorio y los nombres de sección.
+- **Section** (300, clamp(1.5rem, 2.4vw, 2rem), 1.1): Archivo.
+- **Piece** (300, clamp(1.9rem, 4.2vw, 3.4rem), 1.05): el título de la pieza sorteada en Archivo.
+- **Title** (400, clamp(1.05rem, 1.8vw, 1.35rem), 1.35): títulos de muestras pequeñas y nombres de sección.
 - **Body** (400, clamp(0.95rem, 1.6vw, 1.05rem), 1.7): lectura editorial a 75ch dentro del contenedor de 1000px.
-- **Sans** (400, 0.8–0.92rem, 1.45–1.55): descripciones de laboratorio y salidas; nunca para títulos ni cuerpo largo.
-- **Label** (400, 0.7rem, 0.16em, mayúsculas): estados, hashes, fechas, botones y metadatos. Nunca por debajo de 11px.
+- **Sans** (400, 0.8–0.92rem, 1.45–1.55): descripciones de secciones y salidas; nunca para títulos ni cuerpo largo.
+- **Label** (400, 0.7rem, 0.16em, mayúsculas): estados, fechas, botones y metadatos. Nunca por debajo de 11px.
 
 ### Named Rules
 **The Instrument Label Rule.** La mono no es un traje técnico: solo aparece para fechas, hashes, códigos, estados y medidas. Un texto que no se mide se compone en serif.
@@ -232,7 +234,7 @@ Paleta de cámara: un negro con una pizca de azul, marfil frío para la voz y do
 
 El hero ocupa `100svh` y se organiza en dos filas: escena central y pie de navegación. La escena centra el título; la línea umbral nace en el centro del título y se extiende a `100vw`. Debajo, el contenido respira en una columna máxima de 1100px con padding lateral fluido.
 
-La cita usa una retícula de tres columnas —label, texto, año— que colapsa a una columna por debajo de 900px. El texto sale de los rastros marcados con `home_quote`; el HTML deja la cita más reciente como fallback sin JavaScript y `home-quote.js` rota el pool en cada visita. El laboratorio muestra una sola pieza sorteada, no una lista ni una cuadrícula: una fila de dos columnas (tipo / título) en escritorio y una columna apilada en móvil. Umbrales se reparte en dos columnas con reglas capilares y pasa a una sola columna en pantallas estrechas. La navegación del hero es una fila flexible; en móvil se convierte en una retícula de 3×2 para no dejar un enlace huérfano.
+La cita usa una retícula de tres columnas —label, texto, año— que colapsa a una columna por debajo de 900px. El texto sale de los rastros marcados con `home_quote`; el HTML deja la cita más reciente como fallback sin JavaScript y `home-quote.js` rota el pool en cada visita. Archivo muestra una sola pieza editorial sorteada, no una lista ni una cuadrícula: una placa entre reglas capilares, con tipo y año en la columna izquierda y título más primera línea en la derecha; en móvil se apila. Umbrales se reparte en dos columnas con reglas capilares y pasa a una sola columna en pantallas estrechas. La navegación del hero es una fila flexible; en móvil se convierte en una retícula de 3×2 para no dejar un enlace huérfano.
 
 Código usa una columna de 1100px. El índice es un rack de cuatro columnas —dirección, nodo del bus, cuerpo, lenguaje/estado— que colapsa a un rail de 1.5rem con dirección, título, concepto y meta apilados. El detalle comparte la misma columna y el mismo padding que el índice; el banco de pruebas ocupa el ancho completo.
 
@@ -280,20 +282,20 @@ Todo es recto: radios de 0px, reglas de 1px, bordes completos cuando existen. La
 - **Secondary:** fondo transparente, texto mono de 0.7rem en mayúsculas, padding 0.68rem 1rem; hover cambia el borde a cian y el texto a marfil.
 - **Focus:** outline cian de 1px con offset de 4px.
 
-### Laboratorio — una muestra
-- **Structure:** una sola pieza por visita: fila de dos columnas (tipo / título) entre reglas capilares; el título es el único enlace y toda la fila es tocable.
-- **Meta:** solo el tipo, con punto de 5px en mono de 0.7rem. Colores semánticos: cian para CÓDIGO, cinabrio para POEMA, cobalto para REPORTE. El diario no entra al laboratorio; los reportes Melange solo entran cuando están publicados.
-- **Sorteo:** se elige primero un tipo y después una pieza, para que ninguna sección domine por cantidad; `Otra muestra` vuelve a sortear sin repetir la pieza anterior.
-- **Hover:** una línea cian de 1px recorre la base de la fila y el título se subraya con una regla que crece.
+### Archivo — una pieza
+- **Structure:** una sola pieza por visita: «Archivo» en serif abre la sección; debajo, una placa entre reglas capilares con tipo y año en la columna izquierda, y título más primera línea en la derecha. Toda la placa es el enlace.
+- **Meta:** tipo y año, con punto de 5px en mono de 0.72rem. Colores semánticos: cian para Código, cinabrio para Poema, cobalto para Reporte. El diario y los rastros no entran; los reportes Melange solo entran cuando están publicados.
+- **Sorteo:** se elige primero un tipo y después una pieza, para que ninguna sección domine por cantidad; `Otra pieza` vuelve a sortear sin repetir la pieza anterior.
+- **Hover:** una traza cian de 1px crece sobre la base de la placa, el título sube a marfil y la primera línea se aclara.
 
-### Laboratorio — condensación de muestra
-- **Al sortear:** la muestra se desvanece y vuelve a aparecer en el mismo lugar; el foco permanece en `Otra muestra`.
-- **Tiempo:** 160ms de salida + 220ms de entrada.
-- **Estado:** el anuncio va a `#lab-status`, no a la fila; no se muestra hash, referencia ni recuento.
+### Archivo — condensación de pieza
+- **Al sortear:** la placa se desvanece con un desenfoque mínimo y vuelve a aparecer en el mismo lugar; el foco permanece en `Otra pieza`.
+- **Tiempo:** 180ms de salida + 220ms de entrada.
+- **Estado:** el anuncio va a `#archivo-status`, no a la placa; no se muestra hash, referencia ni recuento.
 - **Reduced motion:** el cambio es instantáneo, sin clase de animación.
 - **No:** no se barajan alturas ni se mueve el scroll.
 
-**The Sample Condenses Rule.** La muestra no se reemplaza: se condensa y vuelve a aparecer. La traza es la materia del cambio.
+**The Piece Condenses Rule.** La pieza no se reemplaza: se condensa y vuelve a aparecer. La traza es la materia del cambio.
 
 ### Espiral — instrumento generativo
 - **Dónde vive:** el instrumento es **Espiral** ([`quicio/espiral`](https://github.com/quicio/espiral)); su motor de audio es [`quicio/umbral-tone`](https://github.com/quicio/umbral-tone). El sitio lo presenta desde `/dispositivos/espiral/`.
@@ -381,7 +383,7 @@ Todo es recto: radios de 0px, reglas de 1px, bordes completos cuando existen. La
 - **Rastros:** cuaderno continuo sin enlaces en las entradas; año en mono, marca `※`, líneas separadas por puntos cian y un cierre en itálica. No hay paginación ni hover de tarjeta.
 - **Poemas — índice:** meses en mono mayúscula; cada fila es día, título serif y serie en itálica, separados por una regla capilar. Sin miniaturas.
 - **Poemas — detalle:** breadcrumb `← Poemas`, título con marca `~`, meta mono (`serie · parte · fecha`), imagen como frontispicio flotante a la derecha del título en escritorio (máx. 16rem de ancho y 300px de alto); el poema empieza debajo del título y envuelve la imagen; en móvil se apila centrada (máx. 30vh); sin recorte, poema en la medida de prosa, un efecto opcional de lectura (`descender-drip`, `ink-echo`, `fog-focus` o `word-drift`), pager `n / total` y poemas relacionados de la misma serie. Los saltos simples del markdown se preservan como versos (`white-space: pre-line`), sin exigir dos espacios al final de cada línea.
-- **Melange — índice:** ficha de cuaderno de campo con fecha mono, título serif y lead de 44 palabras. Solo se listan los reportes publicados; debajo, una lista secundaria y más callada muestra los `wip` en curso. Los borradores no entran al laboratorio. El título es la única puerta; no hay CTA repetido.
+- **Melange — índice:** ficha de cuaderno de campo con fecha mono, título serif y lead de 44 palabras. Solo se listan los reportes publicados; debajo, una lista secundaria y más callada muestra los `wip` en curso. Los borradores no entran al Archivo. El título es la única puerta; no hay CTA repetido.
 - **Melange — reporte:** breadcrumb `← Melange`, título y subtítulo, meta mono (`reporte · año · serie` cuando existe), portada y cuerpo largo en el contenedor de 1000px. La ficha técnica (`ficha` en frontmatter) es una lista de definición plana, sin caja.
 - **Estados:** vacío en itálica, foco cian de 1px con offset de 3px, navegación por teclado y adaptación a 320, 390, 768 y 1440 sin overflow.
 
@@ -519,7 +521,7 @@ Todo es recto: radios de 0px, reglas de 1px, bordes completos cuando existen. La
 - **Do** cerrar la hoja de contactos con el bloque de fin de carrete, no con celdas vacías.
 - **Do** usar el umbral continuo solo para el cruce home → sección.
 - **Do** dejar que el sismógrafo de Rastros registre fragmentos sin convertirse en progreso.
-- **Do** condensar una sola muestra del laboratorio, sorteada por tipo, con el foco en `Otra muestra`.
+- **Do** condensar una sola pieza del Archivo, sorteada por tipo, con el foco en `Otra pieza`.
 - **Do** mostrar la lupa de Imaginario solo en puntero fino.
 - **Do** tratar Espiral como un instrumento: transporte persistente, escenas que cambian sin cortar el audio y controles con estados explícitos.
 - **Do** elegir raíz, escala y progresión antes de generar; la armonía guía pad, lead, bajo y drone.

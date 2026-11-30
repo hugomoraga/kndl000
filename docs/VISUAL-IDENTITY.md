@@ -31,8 +31,8 @@
 |---|---|---|---|
 | Títulos, body editorial | **Newsreader** | `--font-serif` | variable 200-800 + itálicas, opsz 6-72 |
 | UI, meta, navegación | **Lato** | `--font-sans` | 300, 400, 700 + itálicas |
-| Código, hashes, lab-feed | **JetBrains Mono** | `--font-mono` | 300, 400, 500 + itálicas |
-| Meta del lab-feed | **ui-monospace** del sistema | `--font-ui-mono` | (sistema) |
+| Código, hashes, metadatos de Archivo | **JetBrains Mono** | `--font-mono` | 300, 400, 500 + itálicas |
+| Consola legada / meta técnica | **ui-monospace** del sistema | `--font-ui-mono` | (sistema) |
 
 > **Cambio 2026-06-15**: Cormorant Garamond → Newsreader (specs 008 + 009).
 > Cormorant era didona soft-serif (Windsor/Souvenir/Cooper family), display con
@@ -77,14 +77,14 @@ Catalogados de la Style Bible accent catalog, en orden de aparición:
 
 | Color | Hex | Uso en el sitio | Origen |
 |---|---|---|---|
-| Teal | `#5fa8a0` | Binary sigil en `/codigo/`, kind `CÓDIGO` en lab-feed, código y `#5fa8a0` como acento secundario | Style Bible implícito (no está en el catálogo pero es el acento histórico del sitio desde los primeros commits) |
+| Teal | `#5fa8a0` | Binary sigil en `/codigo/`, kind `Código` en la placa de Archivo, código y `#5fa8a0` como acento secundario | Style Bible implícito (no está en el catálogo pero es el acento histórico del sitio desde los primeros commits) |
 | Ámbar | `#b8741a` | Border-left de excerpts en `/diario/`, hover del glifo `∴` en `/vestigios/` | Style Bible: "ámbar — savia, memoria, calor residual" |
 | Ámbar vivo | `#c9a86b` | Glifo `∴` (firma Hermes) en estado de reposo | Style Bible: ámbar (más saturado para firma) |
 | Ámbar más claro | `#e0c08a` | Glifo `∴` en hover | Derivado de `#c9a86b` |
-| Cinabrio | `#a8321a` | Kind `POEMA` en lab-feed, color de error del 404 | Style Bible: "rojo cinabrio — alquimia, transmutación" |
-| Cobalto apagado | `#6a8caf` | Kind `REPORTE` en lab-feed | Style Bible: "azul cobalto — agua, melancolía" |
+| Cinabrio | `#a8321a` | Kind `Poema` en la placa de Archivo, color de error del 404 | Style Bible: "rojo cinabrio — alquimia, transmutación" |
+| Cobalto apagado | `#6a8caf` | Kind `Reporte` en la placa de Archivo | Style Bible: "azul cobalto — agua, melancolía" |
 | Beige cálido | `#c9c2b3` | Figcaption hover de `/visual/` | Derivado del papel cálido |
-| Azul link | `#7ab6f5` | Links del 404, links externos en lab-feed | Convencional (no Style Bible) |
+| Azul link | `#7ab6f5` | Links del 404, links externos en Archivo | Convencional (no Style Bible) |
 | Verde savia | `#5a6b3a` | Acento histórico (revisar si sigue en uso) | Style Bible: "verde savia" |
 
 **Reglas del sistema de color:**
@@ -92,13 +92,13 @@ Catalogados de la Style Bible accent catalog, en orden de aparición:
 1. **Un color de acento por vista, máximo dos.** Si un componente tiene más
    de dos colores, algo está fuera de control.
 2. **El teal `#5fa8a0` es secundario del site-wide**, no es un acento más:
-   aparece en `/codigo/`, en el código en general, y en el lab-feed como
-   badge de `CÓDIGO`. Es el "color técnico" del sitio.
+   aparece en `/codigo/`, en el código en general, y en la placa de Archivo
+   como badge de `Código`. Es el "color técnico" del sitio.
 3. **El ámbar en sus tres tonos** (`#b8741a` apagado, `#c9a86b` vivo,
    `#e0c08a` claro) es la familia del calor: savia, memoria, diario,
    firma. No aparece en `/codigo/` ni en el melange.
 4. **El cinabrio y el cobalto** son los colores de los kind labels de
-   `POEMA` y `REPORTE` en el lab-feed. No se usan en otros componentes.
+   `Poema` y `Reporte` en la placa de Archivo. No se usan en otros componentes.
 5. **El beige cálido** se reserva para FRAGMENTO y para hovers sutiles
    (figcaption en `/visual/`).
 
@@ -189,7 +189,7 @@ Cada sigilo se normaliza a `0.68em` de tinta; `Melange` conserva `🜏`.
 - **Line-height:** 1.7 en el cuerpo editorial (Cormorant), 1.4-1.5 en
   meta y UI.
 - **Letter-spacing:** ligero en mayúsculas pequeñas
-  (`letter-spacing: 0.08em` en `lab-specimen-meta`).
+  (`letter-spacing: 0.12em` en `archivo__meta`).
 - **Espaciado entre sections:** `2rem` mínimo, `3rem` entre entries
   principales (poemas, vestigios, posts de diario).
 
@@ -278,7 +278,7 @@ El bundle `assets/js/bundles/home.bundle.js` (802 líneas) es la
 concatenación manual de 8 módulos IIFE:
 
 1. `home-nav.js` — toggle de nav móvil + scroll-hide
-2. `lab-home.js` — feed de laboratorio (shuffle + hash FNV-1a)
+2. `archivo-home.js` — pieza aleatoria del Archivo (sorteo por tipo)
 3. `home-canvas.js` — canvas#art (línea sinusoidal vibrátil)
 4. `home-audio.js` — sintetizador generativo con Tone.js
 5. `collage-home.js` — render del collage dinámico
@@ -297,7 +297,7 @@ concatenación manual de 8 módulos IIFE:
 ## 11. Decisiones que todavía no se han tomado
 
 - **Skip-link para a11y.** La home tiene `aria-controls` en el nav-toggle
-  y `aria-label` en collage, lab-feed y melange skeleton. No hay
+  y `aria-label` en collage, Archivo y melange skeleton. No hay
   "Saltar al contenido" en `<body>`. Pendiente.
 - **Página `/musica/`**. Existe como `musica/index.md` y `_data/assemblage.yml`
   pero no aparece en el nav principal. Pendiente de decisión: ¿se

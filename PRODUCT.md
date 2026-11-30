@@ -32,7 +32,7 @@ No es un blog de autor ni un portafolio de servicios: es una membrana entre arte
 
 - La portada debe seguir funcionando sin JavaScript en lo esencial: navegación y enlaces accesibles; el feed y el canvas pueden requerir JS.
 - Presupuesto de página estática: sin servicios externos nuevos, sin build de framework ni dependencias pesadas.
-- El canvas generativo y el feed de laboratorio se conservan por decisión explícita.
+- El canvas generativo y la pieza aleatoria del Archivo se conservan por decisión explícita.
 - El collage y la línea de terminal de la portada actual no son obligatorios y pueden sustituirse.
 - El sitio es en español; los títulos y nombres de sección pueden mantener su mezcla actual.
 - Imaginario debe poder incorporar video, gif, escaneos y piezas generativas sin cambiar la estructura del índice ni del detalle.
@@ -49,7 +49,7 @@ No es un blog de autor ni un portafolio de servicios: es una membrana entre arte
 
 - Contenido real en `content/collections/`: poemas, imágenes, textos, código y reportes.
 - Identidad tipográfica y cromática existente en `assets/css/style.css` (fondo casi negro, serif editorial, mono técnica).
-- Canvas generativo en `assets/js/core/home-canvas.js` y feed en `_includes/lab-feed.html`.
+- Canvas generativo en `assets/js/core/home-canvas.js` y pieza aleatoria en `_includes/archivo.html`.
 - No hay testimonios, métricas, precios ni casos de estudio que puedan citarse como prueba comercial.
 
 ## Product Principles

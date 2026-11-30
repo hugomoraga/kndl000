@@ -18,7 +18,7 @@ analytics:
 # Build settings
 # El CMS permite fechas futuras (por ejemplo, la fecha del festival). Las
 # publicamos igual para que un reporte creado desde /admin/ no quede como un
-# enlace roto en el índice de Melange o en el laboratorio.
+# enlace roto en el índice de Melange o en Archivo.
 future: true
 markdown: kramdown
 kramdown:
