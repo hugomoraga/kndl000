@@ -30,7 +30,6 @@ hide_title: true
       <img src="{{ '/assets/media/dispositivos/moon.jpg' | relative_url }}" alt="" width="640" height="640">
     </span>
     <div class="atelier-mast__lead">
-      <p class="atelier-index-mark">[ 02 ]</p>
       <h1 class="atelier-title">Dispositivos</h1>
       <p class="atelier-lede">Sistemas, instrumentos y artefactos<br>en construcción.</p>
       <p class="atelier-stats">

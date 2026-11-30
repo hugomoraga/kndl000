@@ -165,7 +165,7 @@ body {
 h1, h2, h3, h4, h5, h6 {
   font-family: var(--font-serif);
   font-weight: var(--fw-bold);
-  color: #e0e0e0;
+  color: var(--umbral-ink);
   letter-spacing: 0;
   word-wrap: break-word;
 }
@@ -194,7 +194,7 @@ blockquote {
 h1 {
   font-size: var(--fs-2);
   line-height: var(--lh-tight);
-  color: #e0e0e0;
+  color: var(--umbral-ink);
   border-bottom: 1px solid #333;
   padding-bottom: 0.3rem;
   margin-top: 2rem;
@@ -1001,7 +1001,7 @@ select, input, button {
 }
 
 .poem-nav a:hover {
-  color: #e0e0e0;
+  color: var(--umbral-ink);
 }
 
 .highlight pre {
@@ -1062,7 +1062,7 @@ select, input, button {
   transition: color 0.2s ease;
 }
 .read-more:hover {
-  color: #e0e0e0;
+  color: var(--umbral-ink);
 }
 
 /* Link oculto a Vestigios */
@@ -2109,7 +2109,7 @@ main.codigo-page h3 {
 }
 
 main.codigo-page h1 {
-  color: #e0e0e0;
+  color: var(--umbral-ink);
 }
 
 main.codigo-page h2 {
@@ -3103,7 +3103,7 @@ body.atelier-index :focus-visible {
 
 .atelier-index-mark {
   margin: 0 0 0.35rem;
-  font-size: 0.68rem;
+  font-size: 0.7rem;
   color: var(--umbral-muted);
 }
 
@@ -3126,7 +3126,7 @@ body.atelier-index :focus-visible {
   font-size: clamp(1.05rem, 1.7vw, 1.22rem);
   font-style: italic;
   font-weight: 400;
-  line-height: 1.28;
+  line-height: 1.32;
   color: var(--umbral-dim);
 }
 
@@ -3135,7 +3135,7 @@ body.atelier-index :focus-visible {
   flex-wrap: wrap;
   gap: 0.35rem 0.55rem;
   margin: 1.05rem 0 0;
-  font-size: 0.64rem;
+  font-size: 0.7rem;
   line-height: 1.4;
   color: var(--umbral-muted);
 }
@@ -3194,7 +3194,7 @@ body.atelier-index :focus-visible {
 
 .atelier-kicker {
   margin: 0;
-  font-size: 0.64rem;
+  font-size: 0.7rem;
   color: var(--umbral-muted);
 }
 
@@ -3244,7 +3244,7 @@ body.atelier-index :focus-visible {
 .atelier-marks li {
   padding: 0.18rem 0.42rem 0.14rem;
   border: 1px solid var(--atelier-rule);
-  font-size: 0.58rem;
+  font-size: 0.7rem;
   line-height: 1.2;
   color: var(--umbral-dim);
 }
@@ -3299,7 +3299,7 @@ body.atelier-index :focus-visible {
   align-items: baseline;
   gap: 0.55rem;
   font-family: var(--font-mono);
-  font-size: 0.68rem;
+  font-size: 0.7rem;
   font-weight: 400;
   letter-spacing: 0.16em;
   text-transform: uppercase;
@@ -3340,7 +3340,7 @@ body.atelier-index :focus-visible {
 .atelier-card__num {
   display: block;
   margin-bottom: 0.28rem;
-  font-size: 0.62rem;
+  font-size: 0.7rem;
   color: var(--umbral-muted);
 }
 
@@ -3411,7 +3411,7 @@ body.atelier-index :focus-visible {
 .atelier-archive__stack,
 .atelier-archive__version {
   color: var(--umbral-muted);
-  letter-spacing: 0.06em;
+  letter-spacing: 0.04em;
 }
 
 .atelier-archive__name {

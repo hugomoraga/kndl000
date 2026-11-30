@@ -23,7 +23,7 @@ description: "Lo que queda después. Objetos encontrados. Textos incompletos. Ar
     </h2>
   </a>
 
-  {% if vestigio.image %}
+  {% if vestigio.image and vestigio.image != "" %}
     <img class="vestigio__image" src="{{ vestigio.image | relative_url }}" alt="{{ vestigio.title }}">
   {% endif %}
 
