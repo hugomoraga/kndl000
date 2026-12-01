@@ -3,7 +3,6 @@
 
   var elScript = document.getElementById("archivo-items");
   var elRoot = document.getElementById("archivo-pick");
-  var elMeta = document.getElementById("archivo-meta");
   var elBtn = document.getElementById("archivo-shuffle");
   var elStatus = document.getElementById("archivo-status");
   var reducedMotion =
@@ -75,18 +74,6 @@
     var image = item.image != null ? String(item.image) : "";
     var imageAlt = item.imageAlt != null ? cleanText(item.imageAlt) : title;
 
-    if (elMeta) {
-      elMeta.innerHTML =
-        '<span class="archivo__kind" data-kind="' +
-        escapeAttr(kind) +
-        '">' +
-        escapeHtml(kind) +
-        "</span>" +
-        (year
-          ? '<span class="archivo__year">' + escapeHtml(year) + "</span>"
-          : "");
-    }
-
     elRoot.innerHTML =
       '<article class="archivo__item">' +
       '<a class="archivo__link' +
@@ -109,6 +96,7 @@
           escapeAttr(imageAlt) +
           '" loading="lazy" decoding="async"></figure>'
         : "") +
+      '<span class="archivo__arrow" aria-hidden="true">→</span>' +
       "</a>" +
       "</article>";
   }

@@ -4561,6 +4561,7 @@ body.umbral-page #art.umbral__chamber {
 }
 
 .umbral-entry--rastro {
+  grid-template-columns: 6.5rem minmax(0, 1fr) auto;
   padding-top: clamp(3rem, 6vw, 5rem);
   border-top: 1px solid var(--umbral-rule);
 }
@@ -4595,15 +4596,6 @@ body.umbral-page #art.umbral__chamber {
   color: var(--umbral-trace);
 }
 
-.umbral-entry__meta {
-  margin: 0.35rem 0 0;
-  font-family: var(--font-mono);
-  font-size: 0.7rem;
-  letter-spacing: 0.06em;
-  line-height: 1.4;
-  color: var(--umbral-faint);
-}
-
 .umbral-entry__quote {
   max-width: 24ch;
   margin: 0;
@@ -4623,22 +4615,71 @@ body.umbral-page #art.umbral__chamber {
   min-width: 0;
 }
 
-.umbral-entry__sigil {
-  margin-right: 0.35em;
-  font-size: 1em;
-  color: var(--umbral-faint);
-  vertical-align: -0.06em;
+.umbral-entry__dots {
+  display: flex;
+  align-self: center;
+  justify-self: end;
+  gap: 0.5rem;
+  min-height: 1.5rem;
+}
+
+.umbral-entry__dots:empty {
+  display: none;
+}
+
+.umbral-entry__dot {
+  position: relative;
+  display: block;
+  flex: none;
+  width: 6px;
+  height: 6px;
+  min-width: 6px;
+  min-height: 6px;
+  padding: 0;
+  border: 1px solid var(--umbral-muted);
+  border-radius: 50%;
+  background: transparent;
+  cursor: pointer;
+  transition: background-color 0.2s ease, border-color 0.2s ease;
+}
+
+.umbral-entry__dot::after {
+  content: "";
+  position: absolute;
+  inset: -9px;
+}
+
+.umbral-entry__dot.is-active {
+  background: var(--umbral-ink);
+  border-color: var(--umbral-ink);
+}
+
+.umbral-entry__dot:focus-visible {
+  outline: 1px solid var(--umbral-trace);
+  outline-offset: 4px;
+}
+
+.umbral-entry--rizoma {
+  display: block;
 }
 
 .umbral-rizoma {
   display: grid;
-  grid-template-columns: minmax(0, 0.9fr) minmax(0, 1.1fr);
-  gap: clamp(2rem, 5vw, 4rem);
-  align-items: start;
+  grid-template-columns: minmax(0, 0.9fr) 1px minmax(0, 1.1fr);
+  align-items: stretch;
 }
 
 .umbral-rizoma__lead {
-  max-width: 34ch;
+  max-width: 28ch;
+  padding-right: clamp(2rem, 5vw, 4rem);
+}
+
+.umbral-rizoma__dash {
+  display: block;
+  width: 1.5rem;
+  height: 1px;
+  margin: 0.55rem 0 1.1rem;
+  background: var(--umbral-rule);
 }
 
 .umbral-rizoma__desc {
@@ -4650,14 +4691,32 @@ body.umbral-page #art.umbral__chamber {
   color: var(--umbral-dim);
 }
 
+.umbral-rizoma__rule {
+  background: var(--umbral-rule);
+}
+
 .umbral-rizoma__index {
   min-width: 0;
+  padding-left: clamp(2rem, 5vw, 4rem);
 }
 
 @media (max-width: 900px) {
   .umbral-rizoma {
     grid-template-columns: minmax(0, 1fr);
     gap: 1.75rem;
+  }
+
+  .umbral-rizoma__lead {
+    max-width: 34ch;
+    padding-right: 0;
+  }
+
+  .umbral-rizoma__rule {
+    display: none;
+  }
+
+  .umbral-rizoma__index {
+    padding-left: 0;
   }
 }
 
@@ -4679,9 +4738,10 @@ body.umbral-page #art.umbral__chamber {
     gap: 0.1rem 1rem;
   }
 
-  .umbral-entry__meta {
+  .umbral-entry__dots {
     grid-column: 1;
-    margin-top: 0;
+    justify-self: start;
+    margin-top: 0.75rem;
   }
 
   .umbral-entry__margin .archivo__again {
@@ -4707,7 +4767,7 @@ body.umbral-page .archivo__again {
   border: 0;
   border-bottom: 1px solid transparent;
   background: none;
-  color: var(--umbral-muted);
+  color: var(--umbral-faint);
   font-family: var(--font-mono);
   font-size: 0.72rem;
   font-weight: 400;
@@ -4758,62 +4818,6 @@ body.umbral-page .archivo__link:focus-visible {
   outline-offset: 6px;
 }
 
-body.umbral-page .archivo__meta {
-  display: flex;
-  flex-direction: column;
-  gap: 0.3rem;
-  margin: 0.35rem 0 0;
-  font-family: var(--font-mono);
-  font-size: 0.7rem;
-  letter-spacing: 0.12em;
-  line-height: 1.5;
-  text-transform: uppercase;
-}
-
-body.umbral-page .archivo__meta:empty {
-  display: none;
-}
-
-body.umbral-page .archivo__kind {
-  color: var(--umbral-dim);
-}
-
-body.umbral-page .archivo__kind::before {
-  content: "";
-  display: inline-block;
-  width: 5px;
-  height: 5px;
-  margin-right: 0.55rem;
-  border-radius: 50%;
-  background: currentColor;
-  vertical-align: middle;
-  opacity: 0.8;
-}
-
-body.umbral-page .archivo__kind[data-kind="Código"] {
-  color: #8fbfc0;
-}
-
-body.umbral-page .archivo__kind[data-kind="Poema"] {
-  color: #c0816e;
-}
-
-body.umbral-page .archivo__kind[data-kind="Reporte"] {
-  color: #8fa4bd;
-}
-
-body.umbral-page .archivo__kind[data-kind="Imagen"] {
-  color: var(--umbral-muted);
-}
-
-body.umbral-page .archivo__kind[data-kind="Dispositivo"] {
-  color: var(--umbral-trace);
-}
-
-body.umbral-page .archivo__year {
-  color: var(--umbral-faint);
-}
-
 body.umbral-page .archivo__piece {
   grid-column: 1;
   margin: 0;
@@ -4844,6 +4848,15 @@ body.umbral-page .archivo__lead {
   transition: color 0.3s ease;
 }
 
+body.umbral-page .archivo__arrow {
+  margin-top: 0.65rem;
+  font-family: var(--font-mono);
+  font-size: 1.05rem;
+  line-height: 1;
+  color: var(--umbral-dim);
+  transition: color 0.3s ease;
+}
+
 body.umbral-page .archivo__plate {
   grid-column: 2;
   grid-row: 1 / span 2;
@@ -4870,6 +4883,11 @@ body.umbral-page .archivo__link:focus-visible .archivo__piece {
 body.umbral-page .archivo__link:hover .archivo__lead,
 body.umbral-page .archivo__link:focus-visible .archivo__lead {
   color: #b8c0bd;
+}
+
+body.umbral-page .archivo__link:hover .archivo__arrow,
+body.umbral-page .archivo__link:focus-visible .archivo__arrow {
+  color: var(--umbral-ink);
 }
 
 @media (max-width: 900px) {
@@ -4993,28 +5011,6 @@ body.umbral-page .archivo__link:focus-visible .archivo__lead {
 /* Rizoma en portada: la sección destacada abre el archivo, no lo cierra. */
 /* --- rizoma en la home ---------------------------------------------------- */
 
-.umbral-feature__enter {
-  display: inline-flex;
-  align-items: center;
-  gap: 0.45rem;
-  min-height: 44px;
-  margin-top: 1.1rem;
-  font-family: var(--font-mono);
-  font-size: 0.7rem;
-  letter-spacing: 0.12em;
-  line-height: 1.4;
-  text-transform: uppercase;
-  color: var(--umbral-dim);
-  text-decoration: none;
-  border-bottom: 1px solid var(--umbral-rule);
-}
-
-.umbral-feature__enter:hover,
-.umbral-feature__enter:focus-visible {
-  color: var(--umbral-trace);
-  border-bottom-color: var(--umbral-trace);
-}
-
 .umbral-feature__index-label {
   margin: 0 0 0.75rem;
   font-family: var(--font-mono);
@@ -5033,10 +5029,10 @@ body.umbral-page .archivo__link:focus-visible .archivo__lead {
 
 .umbral-feature__item a {
   display: grid;
-  grid-template-columns: 2.25rem minmax(0, 1fr);
+  grid-template-columns: 2.25rem minmax(0, 1fr) auto;
   grid-template-areas:
-    "num name"
-    "num meta";
+    "num name arrow"
+    "num meta arrow";
   gap: 0.15rem 0.9rem;
   padding: 0.9rem 0;
   color: inherit;
@@ -5070,30 +5066,25 @@ body.umbral-page .archivo__link:focus-visible .archivo__lead {
   color: var(--umbral-muted);
 }
 
+.umbral-feature__arrow {
+  grid-area: arrow;
+  align-self: center;
+  font-family: var(--font-mono);
+  font-size: 1rem;
+  line-height: 1;
+  color: var(--umbral-muted);
+  transition: color 0.2s ease, transform 0.2s ease;
+}
+
 .umbral-feature__item a:hover .umbral-feature__name,
 .umbral-feature__item a:focus-visible .umbral-feature__name {
   color: var(--umbral-trace);
 }
 
-.umbral-feature__nodes {
-  display: inline-block;
-  margin-top: 0.85rem;
-  padding-bottom: 0.2rem;
-  font-family: var(--font-mono);
-  font-size: 0.7rem;
-  letter-spacing: 0.1em;
-  line-height: 1.4;
-  text-transform: uppercase;
-  color: var(--umbral-muted);
-  text-decoration: none;
-  border-bottom: 1px solid transparent;
-  transition: color 0.2s ease, border-color 0.2s ease;
-}
-
-.umbral-feature__nodes:hover,
-.umbral-feature__nodes:focus-visible {
-  color: var(--umbral-ink);
-  border-bottom-color: var(--umbral-trace);
+.umbral-feature__item a:hover .umbral-feature__arrow,
+.umbral-feature__item a:focus-visible .umbral-feature__arrow {
+  color: var(--umbral-trace);
+  transform: translateX(3px);
 }
 
 /* --- pie ------------------------------------------------------------------ */

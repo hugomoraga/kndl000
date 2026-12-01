@@ -63,21 +63,13 @@ main_class: umbral-main
     {%- assign _quote_line = _quote_first.lineas | first -%}
     {%- assign _quote_text = _quote_line.linea -%}
   {%- endif -%}
-  {%- assign _quote_slug = _quote_first.path | split: "/" | last | replace: ".md", "" -%}
-  {%- assign _quote_year = _quote_slug | slice: 10, 4 -%}
-  {%- assign _quote_year_num = _quote_year | plus: 0 -%}
-  {%- if _quote_year.size != 4 or _quote_year_num <= 2000 -%}
-    {%- if _quote_first.date -%}{%- assign _quote_year = _quote_first.date | date: "%Y" -%}{%- else -%}{%- assign _quote_year = "" -%}{%- endif -%}
-  {%- endif %}
 <div class="umbral-after">
 <article class="umbral-entry umbral-entry--rastro" id="rastro" aria-label="Rastro del archivo">
   <div class="umbral-entry__margin">
-    <p class="umbral-entry__label" translate="no">Rastro</p>
-    {%- if _quote_year != "" %}
-    <p class="umbral-entry__meta" translate="no">{{ _quote_year }}</p>
-    {%- endif %}
+    <p class="umbral-entry__label" translate="no">[ Rastro ]</p>
   </div>
-  <blockquote class="umbral-entry__quote">{{ _quote_text | escape }}</blockquote>
+  <blockquote class="umbral-entry__quote" aria-live="polite">{{ _quote_text | escape }}</blockquote>
+  <div class="umbral-entry__dots" id="home-quote-dots" role="group" aria-label="Rastros"></div>
 </article>
 
 <script type="application/json" id="home-quote-pool">

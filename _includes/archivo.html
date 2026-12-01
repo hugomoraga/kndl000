@@ -15,18 +15,7 @@
 
 <article class="umbral-entry umbral-entry--archivo" id="archivo" aria-labelledby="archivo-title">
   <div class="umbral-entry__margin">
-    <h2 class="umbral-entry__label" id="archivo-title">Archivo</h2>
-    <p class="umbral-entry__meta archivo__meta" id="archivo-meta"></p>
-    <noscript>
-      {%- if _fb -%}
-      <p class="umbral-entry__meta archivo__meta">
-        <span class="archivo__kind" data-kind="Reporte">Reporte</span>
-        {%- if _fb.date and _fb.date != "" -%}
-        <span class="archivo__year">{{ _fb.date | date: "%Y" }}</span>
-        {%- endif -%}
-      </p>
-      {%- endif -%}
-    </noscript>
+    <h2 class="umbral-entry__label" id="archivo-title">[ Archivo ]</h2>
     <button type="button" class="archivo__again" id="archivo-shuffle">Otra pieza</button>
   </div>
 
@@ -41,6 +30,7 @@
             {%- if _fb_lead and _fb_lead != "" -%}
             <p class="archivo__lead">{{ _fb_lead | escape }}</p>
             {%- endif -%}
+            <span class="archivo__arrow" aria-hidden="true">→</span>
           </a>
         </article>
         {%- endif -%}

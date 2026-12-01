@@ -2,41 +2,36 @@
 {%- if featured_nav.size > 0 %}
 {%- for item in featured_nav %}
 <article class="umbral-entry umbral-entry--rizoma" aria-labelledby="umbral-feature-title-{{ item.sigil }}">
-  <div class="umbral-entry__margin">
-    <h2 class="umbral-entry__label" id="umbral-feature-title-{{ item.sigil }}">
-      <span class="umbral-entry__sigil sigil sigil--{{ item.sigil }}" aria-hidden="true"><span class="sigil__glyph">{{ item.glyph }}</span></span>
-      {{ item.name }}
-    </h2>
-    <p class="umbral-entry__meta">Deriva</p>
-  </div>
-
-  <div class="umbral-entry__body">
-    <div class="umbral-rizoma">
-      <div class="umbral-rizoma__lead">
-        <p class="umbral-rizoma__desc">{{ item.description }}</p>
-        <a class="umbral-feature__enter" href="{{ item.url | relative_url }}">Entrar al mapa <span aria-hidden="true">→</span></a>
-      </div>
-
-      {%- if item.sigil == "rizoma" %}
-      {%- assign rizoma_index = site.data.rizoma_index -%}
-      {%- assign exploraciones = rizoma_index.ultimas | default: rizoma_index.exploraciones -%}
-      <div class="umbral-rizoma__index">
-        <p class="umbral-feature__index-label">Últimas exploraciones</p>
-        <ol class="umbral-feature__list">
-          {%- for exploracion in exploraciones limit: 3 %}
-          <li class="umbral-feature__item">
-            <a href="{{ exploracion.url }}" target="_blank" rel="noreferrer">
-              <span class="umbral-feature__num">{{ exploracion.order }}</span>
-              <span class="umbral-feature__name">{{ exploracion.title }}</span>
-              <span class="umbral-feature__meta">{{ exploracion.nodos }} nodos · {{ exploracion.corpus }} piezas</span>
-            </a>
-          </li>
-          {%- endfor %}
-        </ol>
-        <a class="umbral-feature__nodes" href="{{ rizoma_index.site }}/nodos/" target="_blank" rel="noreferrer">Ver los {{ rizoma_index.nodos }} nodos <span aria-hidden="true">→</span></a>
-      </div>
-      {%- endif %}
+  <div class="umbral-rizoma">
+    <div class="umbral-rizoma__lead">
+      <h2 class="umbral-entry__label" id="umbral-feature-title-{{ item.sigil }}">
+        <a href="{{ item.url | relative_url }}">{{ item.name }}</a>
+      </h2>
+      <span class="umbral-rizoma__dash" aria-hidden="true"></span>
+      <p class="umbral-rizoma__desc">{{ item.description }}</p>
     </div>
+
+    <span class="umbral-rizoma__rule" aria-hidden="true"></span>
+
+    {%- if item.sigil == "rizoma" %}
+    {%- assign rizoma_index = site.data.rizoma_index -%}
+    {%- assign exploraciones = rizoma_index.ultimas | default: rizoma_index.exploraciones -%}
+    <div class="umbral-rizoma__index">
+      <p class="umbral-feature__index-label">Exploraciones</p>
+      <ol class="umbral-feature__list">
+        {%- for exploracion in exploraciones limit: 3 %}
+        <li class="umbral-feature__item">
+          <a href="{{ exploracion.url }}" target="_blank" rel="noreferrer">
+            <span class="umbral-feature__num">{{ exploracion.order }}</span>
+            <span class="umbral-feature__name">{{ exploracion.title }}</span>
+            <span class="umbral-feature__meta">{{ exploracion.nodos }} nodos · {{ exploracion.corpus }} piezas</span>
+            <span class="umbral-feature__arrow" aria-hidden="true">→</span>
+          </a>
+        </li>
+        {%- endfor %}
+      </ol>
+    </div>
+    {%- endif %}
   </div>
 </article>
 {%- endfor %}

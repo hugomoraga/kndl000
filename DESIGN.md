@@ -237,7 +237,7 @@ Paleta de cámara: un negro con una pizca de azul, marfil frío para la voz y do
 
 El hero ocupa `100svh` y se organiza en dos filas: escena central y pie de navegación. La escena centra el título; la línea umbral nace en el centro del título y se extiende a `100vw`. Debajo, el contenido respira en una columna máxima de 1100px con padding lateral fluido.
 
-La cita usa una retícula de tres columnas —label, texto, año— que colapsa a una columna por debajo de 900px. El texto sale de los rastros marcados con `home_quote`; el HTML deja la cita más reciente como fallback sin JavaScript y `home-quote.js` rota el pool en cada visita. Después del hero, Rastro, Archivo y Rizoma comparten una retícula de dos columnas: 6.5rem de marginalia para label y metadatos, y una columna de contenido que arranca en el mismo borde izquierdo para la cita, el título de la pieza y la descripción de Rizoma. No hay reglas entre entradas; solo la primera abre con una hairline. Archivo muestra una sola pieza editorial sorteada, abierta, sin caja ni reglas internas, con una miniatura 4:3 a la derecha cuando la pieza es una imagen; en móvil se apila. Rizoma cierra la home como deriva secundaria, separado solo por el aire. Umbrales se reparte en dos columnas con reglas capilares y pasa a una sola columna en pantallas estrechas. La navegación del hero es una fila flexible; en móvil se convierte en una retícula de 3×2 para no dejar un enlace huérfano.
+La cita usa tres columnas —label marginal, texto y puntos de navegación— que colapsan a una columna por debajo de 760px. El texto sale de los rastros marcados con `home_quote`; el HTML deja la cita más reciente como fallback sin JavaScript y `home-quote.js` elige una muestra de tres rastros por visita. Después del hero, Rastro y Archivo comparten una retícula de dos columnas: 6.5rem de marginalia y una columna de contenido. Archivo muestra una sola pieza editorial sorteada, abierta, con título, primera línea y flecha; `Otra pieza` queda como control pequeño en el margen. Rizoma abre un spread de dos columnas a ancho completo: label, dash y descripción a la izquierda; Exploraciones con flechas a la derecha, separadas por una hairline vertical. No hay reglas horizontales entre entradas; solo la primera abre con una hairline y el pie cierra. Umbrales se reparte en dos columnas con reglas capilares y pasa a una sola columna en pantallas estrechas. La navegación del hero es una fila flexible; en móvil se convierte en una retícula de 3×2 para no dejar un enlace huérfano.
 
 Código usa una columna de 1100px. El índice es un rack de cuatro columnas —dirección, nodo del bus, cuerpo, lenguaje/estado— que colapsa a un rail de 1.5rem con dirección, título, concepto y meta apilados. El detalle comparte la misma columna y el mismo padding que el índice; el banco de pruebas ocupa el ancho completo.
 
@@ -288,10 +288,15 @@ Todo es recto: radios de 0px, reglas de 1px, bordes completos cuando existen. La
 - **Focus:** outline cian de 1px con offset de 4px.
 
 ### Archivo — una pieza
-- **Structure:** una sola pieza por visita dentro de la retícula post-hero: «Archivo» y el tipo/año viven en el margen; el título y la primera línea ocupan la columna de contenido, y si la pieza es una imagen suman una miniatura 4:3 a la derecha. Sin reglas internas ni caja; toda la pieza es el enlace.
-- **Meta:** tipo y año, con punto de 5px en mono de 0.72rem. Colores semánticos: cian para Código y Dispositivo, cinabrio para Poema, cobalto para Reporte, gris umbral para Imagen. El diario y los rastros no entran; los reportes Melange publicados, las imágenes y los dispositivos sí.
+- **Structure:** una sola pieza por visita dentro de la retícula post-hero: `[ Archivo ]` y `Otra pieza` viven en el margen; el título, la primera línea y la flecha ocupan la columna de contenido, y si la pieza es una imagen suma una miniatura 4:3 a la derecha. Sin reglas internas ni caja; toda la pieza es el enlace.
+- **Meta:** el tipo y el año no se muestran en la placa; viven en el `aria-label` del enlace y en el anuncio de estado. El diario y los rastros no entran; los reportes Melange publicados, las imágenes y los dispositivos sí.
 - **Sorteo:** se elige primero un tipo y después una pieza, para que ninguna sección domine por cantidad; `Otra pieza` vuelve a sortear sin repetir la pieza anterior.
-- **Hover:** el título sube a marfil y la primera línea se aclara. Sin subrayado ni línea de hover.
+- **Hover:** el título sube a marfil, la primera línea se aclara y la flecha pasa a marfil. Sin subrayado ni línea de hover.
+
+### Rizoma — deriva
+- **Structure:** spread de dos columnas a ancho completo: `Rizoma`, dash y descripción a la izquierda; `Exploraciones` a la derecha con número, título, meta y flecha. Una hairline vertical separa las columnas; no hay líneas entre filas.
+- **Links:** el label Rizoma enlaza al índice de Rizoma; cada exploración enlaza a su página.
+- **Mobile:** las columnas se apilan y la hairline vertical desaparece.
 
 ### Archivo — condensación de pieza
 - **Al sortear:** la placa se desvanece con un desenfoque mínimo y vuelve a aparecer en el mismo lugar; el foco permanece en `Otra pieza`.

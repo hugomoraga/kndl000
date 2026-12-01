@@ -60,8 +60,8 @@ quedan fuera del menú.
 - El mono se usa para medir, no como disfraz técnico.
 - La cámara de niebla no se repite fuera del home.
 - Archivo sortea Código, Poema, Reporte, Imagen y Dispositivo con el mismo
-  peso por tipo. Rastro, Archivo y Rizoma comparten una retícula marginal;
-  Rizoma va después, como deriva secundaria.
+  peso por tipo. Rastro y Archivo comparten una retícula marginal; Rizoma
+  abre un spread de dos columnas, como deriva secundaria.
 - Cada sección conserva su material y su voz; el modelo no homogeneiza.
 
 ## Estado
