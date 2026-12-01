@@ -4454,7 +4454,7 @@ body.umbral-page #art.umbral__chamber {
   flex-direction: column;
   align-items: center;
   gap: 1.4rem;
-  padding-bottom: env(safe-area-inset-bottom, 0px);
+  padding-bottom: calc(clamp(3rem, 10vh, 6rem) + env(safe-area-inset-bottom, 0px));
 }
 
 .umbral__nav {
@@ -5147,10 +5147,15 @@ body.umbral-page .archivo__link:focus-visible .archivo__arrow {
   }
 
   .umbral__nav {
-    display: grid;
-    grid-template-columns: repeat(3, auto);
-    gap: 0.55rem 1.25rem;
-    justify-content: center;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 0.65rem;
+  }
+
+  .umbral__nav-primary,
+  .umbral__nav-secondary {
+    gap: 0.2rem 1rem;
   }
 
   .umbral__nav a {

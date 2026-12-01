@@ -27,7 +27,7 @@ OWN-WORLD: Near-black chamber (#060708), silver-white condensation, one cold cya
 
 STORY: The visitor sees a title cut by a threshold, watches tracks condense out of the dark, understands that text, image, and code are the same kind of event here, then descends into a rastro, recognizes a piece, and chooses between entering Rizoma or a poem. Rastro and Archivo share a 6.5rem marginal rail and a content column; Rizoma opens into a full-width two-column spread.
 
-FIRST VIEWPORT: Full-bleed canvas chamber. A thin luminous threshold line crosses the title at its own middle, around 40% of the viewport at both inspected sizes. CENIZAS is set in large Newsreader across that line, its upper half silver and lower half dimmed, so the word crosses the membrane. No top bar: the chamber is the only frame until the bottom navigation. Bottom: the six section links in one quiet row (3×2 on phones), plus a single descent mark. No centered headline over subcopy, no cards.
+FIRST VIEWPORT: Full-bleed canvas chamber. A thin luminous threshold line crosses the title at its own middle, around 40% of the viewport at both inspected sizes. CENIZAS is set in large Newsreader across that line, its upper half silver and lower half dimmed, so the word crosses the membrane. No top bar: the chamber is the only frame until the bottom navigation. Bottom: four primary links in one quiet row, four secondary links below a hairline, plus a single descent mark. The foot sits above the bottom edge with `clamp(3rem, 10vh, 6rem)`. No centered headline over subcopy, no cards.
 
 FORM: Cloud chamber as the native instrument of the surface; the threshold is the condensation line. seed: a4cf1939935810e0.
 
