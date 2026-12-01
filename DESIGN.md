@@ -225,6 +225,7 @@ Paleta de cámara: un negro con una pizca de azul, marfil frío para la voz y do
 - **Section** (300, clamp(1.5rem, 2.4vw, 2rem), 1.1): Archivo.
 - **Piece** (300, clamp(1.9rem, 4.2vw, 3.4rem), 1.05): el título de la pieza sorteada en Archivo.
 - **Title** (400, clamp(1.05rem, 1.8vw, 1.35rem), 1.35): títulos de muestras pequeñas y nombres de sección.
+- **Trace** (300 italic, clamp(1.25rem, 2.1vw, 1.55rem), 1.25): la primera línea que abre cada poema en el índice; máxima 56ch.
 - **Body** (400, clamp(0.95rem, 1.6vw, 1.05rem), 1.7): lectura editorial a 75ch dentro del contenedor de 1000px.
 - **Sans** (400, 0.8–0.92rem, 1.45–1.55): descripciones de secciones y salidas; nunca para títulos ni cuerpo largo.
 - **Label** (400, 0.7rem, 0.16em, mayúsculas): estados, fechas, botones y metadatos. Nunca por debajo de 11px.
@@ -385,7 +386,7 @@ Todo es recto: radios de 0px, reglas de 1px, bordes completos cuando existen. La
 - **Shared frame:** columna exterior de 1100px y contenedor interior de 1000px centrado. Título, metadatos, pager y relacionados usan el contenedor; la prosa usa `--prose-measure: 75ch`, alineada al borde izquierdo del contenedor.
 - **Materials:** Newsreader para la voz, JetBrains Mono solo para fecha, serie, posición y ruta. Reglas de 1px, sin tarjetas, radios ni sombras.
 - **Rastros:** cuaderno continuo sin enlaces en las entradas; año en mono, marca `※`, líneas separadas por puntos cian y un cierre en itálica. No hay paginación ni hover de tarjeta.
-- **Poemas — índice:** meses en mono mayúscula; cada fila es día, título serif y serie en itálica, separados por una regla capilar. Sin miniaturas.
+- **Poemas — índice:** cuaderno continuo; cada poema deja una traza grande en serif itálica y el título queda como etiqueta mono. La fecha va al margen derecho. Las series se agrupan con una regla lateral y partes numeradas; no hay cabecera de bloque ni reglas por poema. Sin miniaturas ni glyph en el encabezado; el sigilo sigue en el rail.
 - **Poemas — detalle:** breadcrumb `← Poemas`, título con marca `~`, meta mono (`serie · parte · fecha`), imagen como frontispicio flotante a la derecha del título en escritorio (máx. 16rem de ancho y 300px de alto); el poema empieza debajo del título y envuelve la imagen; en móvil se apila centrada (máx. 30vh); sin recorte, poema en la medida de prosa, un efecto opcional de lectura (`descender-drip`, `ink-echo`, `fog-focus` o `word-drift`), pager `n / total` y poemas relacionados de la misma serie. Los saltos simples del markdown se preservan como versos (`white-space: pre-line`), sin exigir dos espacios al final de cada línea.
 - **Melange — índice:** ficha de cuaderno de campo con fecha mono, título serif y lead de 44 palabras. Solo se listan los reportes publicados; debajo, una lista secundaria y más callada muestra los `wip` en curso. Los borradores no entran al Archivo. El título es la única puerta; no hay CTA repetido.
 - **Melange — reporte:** breadcrumb `← Melange`, título y subtítulo, meta mono (`reporte · año · serie` cuando existe), portada y cuerpo largo en el contenedor de 1000px. La ficha técnica (`ficha` en frontmatter) es una lista de definición plana, sin caja.

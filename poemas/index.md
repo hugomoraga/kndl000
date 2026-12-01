@@ -1,7 +1,6 @@
 ---
 layout: default
 title: Poemas
-symbol: "⁂"
 sigil: poemas
 body_class: reading-poemas
 main_class: reading-main
@@ -11,7 +10,7 @@ description: "Archivo de poemas — CENIZAS. Versos breves, simbólicos, fragmen
 
 {%- comment -%}
   El índice mide la voz: cada poema deja una línea. Una serie es una unidad
-  de lectura y se colapsa; el resto se ordena por fecha. La fecha es marginal.
+  de lectura y se agrupa; el resto se ordena por fecha. La fecha es marginal.
 {%- endcomment -%}
 {%- assign _series_poems = site.poems | where_exp: "item", "item.series and item.series != ''" -%}
 {%- assign _series_names = _series_poems | map: "series" | uniq -%}

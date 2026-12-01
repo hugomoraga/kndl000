@@ -129,6 +129,8 @@ Catalogados de la Style Bible accent catalog, en orden de aparición:
 | `⏚` | Vestigios | tierra = resto, sedimento | |
 | `∿` | Música | onda = eco, sonido | |
 
+En el encabezado de **Poemas** el glifo no se muestra: el título va solo. **Rastros** y **Melange** lo conservan como marca marginal pequeña, no como icono de portada.
+
 **Regla de unicidad:** no hay dos glifos del mismo registro en el nav.
 Cada sigilo se normaliza a `0.68em` de tinta; `Melange` conserva `🜏`.
 

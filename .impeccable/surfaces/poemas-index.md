@@ -38,23 +38,27 @@ El índice mide **la voz**:
 - Fallback: primera línea no vacía del cuerpo después del primer heading,
   salteando headings, citas, listas e imágenes; se saltean las definiciones
   completamente en itálica (`_..._`).
-- Rango real: 19 poemas, series de 2 partes, títulos y trazas largas.
+- Rango real: 9 poemas publicados, series de 2 partes, títulos y trazas largas.
 - Estado vacío: “Todavía no hay poemas publicados.”
 
 ## Interaction and layout
 
-- Lista cronológica de entradas: series como bloque; sueltos como fila.
-- Serie: label mono “Serie · nombre · N partes” + fecha marginal; después cada
-  parte con número, título y traza.
-- Suelto: título + traza en un solo enlace; fecha marginal.
-- Traza: serif itálica, dim, máximo 2 líneas (`line-clamp`).
+- Cuaderno continuo: las entradas se suceden sin reglas por poema; el aire
+  separa una voz de la siguiente.
+- Serie: bloque con regla lateral; label mono “Serie · nombre · N partes” +
+  fecha marginal; después cada parte con número, título etiqueta y traza.
+- Suelto: título etiqueta mono + traza grande en un solo enlace; fecha marginal.
+- Traza: serif itálica, `--umbral-ink`, 1.25–1.55rem, máximo 56ch y 2 líneas
+  (`line-clamp`). Es lo que se lee; el título es la etiqueta.
 - Fecha: mono 0.7rem, tabular, `white-space: nowrap`.
 - Enlaces con `min-height: 44px`; foco visible; fechas en `<time>`.
-- Sin radios, sombras, thumbnails ni hover de tarjeta.
+- Sin radios, sombras, thumbnails ni hover de tarjeta. El encabezado de Poemas
+  no lleva glyph; el sigilo vive en el rail y la navegación.
 
 ## Responsive
 
-- ≤600px: una columna; fecha arriba de la entrada; cabecera de serie en columna.
+- ≤600px: una columna; fecha arriba de la entrada; cabecera de serie en columna
+  y regla lateral conservada.
 - La traza conserva 1–2 líneas; el título no se trunca.
 
 ## Acceptance checks
@@ -63,4 +67,5 @@ El índice mide **la voz**:
 - Cada poema con cuerpo muestra una traza; las definiciones en itálica no se usan.
 - La serie “Persistir en el algo” se lee como bloque de 2 partes.
 - La fecha no compite con el título ni con la traza.
+- El encabezado de Poemas no muestra glyph; el título queda solo.
 - El detector no marca texto de UI por debajo de 11px en este índice.

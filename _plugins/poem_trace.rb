@@ -1,8 +1,8 @@
 module KNDL
   # Deriva la primera línea de cada poema para el índice de voces.
   # El frontmatter `trace` tiene prioridad; si falta, se toma la primera línea
-  # no vacía del cuerpo, salteando headings, citas, listas, imágenes, tablas y
-  # definiciones completamente en itálica.
+  # no vacía del cuerpo, salteando headings, citas, listas, imágenes, tablas,
+  # definiciones completamente en itálica y líneas que repiten el título.
   class PoemTraceGenerator < Jekyll::Generator
     safe true
     priority :high
@@ -17,14 +17,15 @@ module KNDL
         current = doc.data["trace"].to_s.strip
         next unless current.empty?
 
-        trace = derive_trace(doc.content)
+        trace = derive_trace(doc.content, doc.data["title"])
         doc.data["trace"] = trace unless trace.empty?
       end
     end
 
     private
 
-    def derive_trace(content)
+    def derive_trace(content, title)
+      title_key = normalize_text(title)
       content.each_line do |line|
         clean = line.strip
         next if clean.empty?
@@ -38,9 +39,15 @@ module KNDL
           .gsub(/[_*]/, "")
           .sub(/\\+\z/, "")
           .strip
+        next if normalize_text(text) == title_key
+
         return text.split(/\s+/).first(24).join(" ")
       end
       ""
+    end
+
+    def normalize_text(value)
+      value.to_s.downcase.strip.tr("áéíóúüñ", "aeiouun")
     end
   end
 end

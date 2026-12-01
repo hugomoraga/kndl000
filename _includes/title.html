@@ -4,7 +4,7 @@
     <h1 class="page-title" aria-label="{{ page.title | escape }}">
       <span class="page-title__text">
         {%- if _sym -%}
-          <span class="sigil sigil--{{ _sigil }}" aria-hidden="true"><span class="sigil__glyph">{{ _sym }}</span></span>
+          <span class="sigil sigil--{{ _sigil }} page-title__sigil" aria-hidden="true"><span class="sigil__glyph">{{ _sym }}</span></span>
         {%- endif -%}
         {{ page.title }}
       </span>
