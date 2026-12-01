@@ -31,6 +31,6 @@ FIRST VIEWPORT: Full-bleed canvas chamber. A thin luminous threshold line crosse
 
 FORM: Cloud chamber as the native instrument of the surface; the threshold is the condensation line. seed: a4cf1939935810e0.
 
-ARCHIVO: one random piece per visit, set as an editorial plate between hairlines: serif section heading, type and year as marginalia, a large serif title, and the piece's first line in italic. No hashes, counters, or lists; `Otra pieza` re-sorts by type.
+ARCHIVO: one random piece per visit, set as an open editorial plate without internal rules: serif section heading, type and year as marginalia, a large serif title, and the piece's first line in italic. Rizoma follows after a breath, without a rule. No hashes, counters, or lists; `Otra pieza` re-sorts by type.
 
 FINISH: unreviewed and undocumented is unfinished; this build ends with the finish review, the verdict, DESIGN.md, and every shipping raster carrying its provenance.

@@ -4557,7 +4557,7 @@ body.umbral-page #art.umbral__chamber {
   align-items: start;
   max-width: 1100px;
   margin: 0 auto;
-  padding: clamp(4rem, 10vw, 8rem) clamp(1.25rem, 4vw, 2rem);
+  padding: clamp(4rem, 10vw, 8rem) clamp(1.25rem, 4vw, 2rem) clamp(2.5rem, 5vw, 4rem);
   border-top: 1px solid var(--umbral-rule);
 }
 
@@ -4596,8 +4596,7 @@ body.umbral-page #art.umbral__chamber {
 body.umbral-page .archivo {
   max-width: 1100px;
   margin: 0 auto;
-  padding: clamp(4rem, 9vw, 7rem) clamp(1.25rem, 4vw, 2rem);
-  border-top: 1px solid var(--umbral-rule);
+  padding: clamp(2rem, 4vw, 3rem) clamp(1.25rem, 4vw, 2rem) clamp(2rem, 4vw, 3rem);
 }
 
 body.umbral-page .archivo__head {
@@ -4605,7 +4604,7 @@ body.umbral-page .archivo__head {
   align-items: baseline;
   justify-content: space-between;
   gap: 1.5rem;
-  margin-bottom: clamp(1.75rem, 3.5vw, 2.75rem);
+  margin-bottom: clamp(1.25rem, 2.5vw, 2rem);
 }
 
 body.umbral-page .archivo__title {
@@ -4649,29 +4648,8 @@ body.umbral-page .archivo__again:focus-visible {
 }
 
 body.umbral-page .archivo__pick {
-  position: relative;
-  padding: clamp(1.75rem, 4vw, 3rem) 0 clamp(2rem, 4.5vw, 3.25rem);
-  border-top: 1px solid var(--umbral-rule);
-  border-bottom: 1px solid var(--umbral-rule-faint);
+  padding: 0;
   transition: opacity 0.2s ease, transform 0.2s ease, filter 0.2s ease;
-}
-
-body.umbral-page .archivo__pick::after {
-  content: "";
-  position: absolute;
-  right: 0;
-  bottom: -1px;
-  left: 0;
-  height: 1px;
-  background: var(--umbral-trace);
-  transform: scaleX(0);
-  transform-origin: left center;
-  transition: transform 0.55s cubic-bezier(0.16, 1, 0.3, 1);
-}
-
-body.umbral-page .archivo__pick:hover::after,
-body.umbral-page .archivo__pick:focus-within::after {
-  transform: scaleX(1);
 }
 
 body.umbral-page .archivo__pick.is-condensing {
@@ -4962,8 +4940,7 @@ body.umbral-page .archivo__link:focus-visible .archivo__lead {
 .umbral-feature {
   max-width: 1100px;
   margin: 0 auto;
-  padding: clamp(3.5rem, 8vw, 6rem) clamp(1.25rem, 4vw, 2rem);
-  border-top: 1px solid var(--umbral-rule);
+  padding: clamp(2.5rem, 5vw, 4rem) clamp(1.25rem, 4vw, 2rem);
 }
 
 .umbral-feature__grid {
