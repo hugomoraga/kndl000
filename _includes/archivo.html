@@ -11,38 +11,45 @@
   {%- assign _pool = site.data.home.archivo.pool_limit | default: 50 -%}
 {%- endif -%}
 {%- assign archivo_reports = site.melange_reports | where_exp: "item", "item.wip != true" -%}
+{%- assign _fb = archivo_reports | first -%}
 
-<section class="archivo" id="archivo" aria-labelledby="archivo-title">
-  <header class="archivo__head">
-    <h2 class="archivo__title" id="archivo-title">Archivo</h2>
-    <button type="button" class="archivo__again" id="archivo-shuffle">Otra pieza</button>
-  </header>
-
-  <div class="archivo__pick" id="archivo-pick">
+<article class="umbral-entry umbral-entry--archivo" id="archivo" aria-labelledby="archivo-title">
+  <div class="umbral-entry__margin">
+    <h2 class="umbral-entry__label" id="archivo-title">Archivo</h2>
+    <p class="umbral-entry__meta archivo__meta" id="archivo-meta"></p>
     <noscript>
-      {%- assign _fb = archivo_reports | first -%}
       {%- if _fb -%}
-      <article class="archivo__item">
-        <a class="archivo__link" href="{{ _fb.url | relative_url }}" aria-label="Reporte: {{ _fb.title | escape }}">
-          <p class="archivo__meta">
-            <span class="archivo__kind" data-kind="Reporte">Reporte</span>
-            {%- if _fb.date and _fb.date != "" -%}
-            <span class="archivo__year">{{ _fb.date | date: "%Y" }}</span>
-            {%- endif -%}
-          </p>
-          <h3 class="archivo__piece">{{ _fb.title | escape }}</h3>
-          {%- assign _fb_lead = _fb.subtitle | default: _fb.summary -%}
-          {%- if _fb_lead and _fb_lead != "" -%}
-          <p class="archivo__lead">{{ _fb_lead | escape }}</p>
-          {%- endif -%}
-        </a>
-      </article>
+      <p class="umbral-entry__meta archivo__meta">
+        <span class="archivo__kind" data-kind="Reporte">Reporte</span>
+        {%- if _fb.date and _fb.date != "" -%}
+        <span class="archivo__year">{{ _fb.date | date: "%Y" }}</span>
+        {%- endif -%}
+      </p>
       {%- endif -%}
     </noscript>
+    <button type="button" class="archivo__again" id="archivo-shuffle">Otra pieza</button>
+  </div>
+
+  <div class="umbral-entry__body">
+    <div class="archivo__pick" id="archivo-pick">
+      <noscript>
+        {%- if _fb -%}
+        <article class="archivo__item">
+          <a class="archivo__link" href="{{ _fb.url | relative_url }}" aria-label="Reporte: {{ _fb.title | escape }}">
+            <h3 class="archivo__piece">{{ _fb.title | escape }}</h3>
+            {%- assign _fb_lead = _fb.subtitle | default: _fb.summary -%}
+            {%- if _fb_lead and _fb_lead != "" -%}
+            <p class="archivo__lead">{{ _fb_lead | escape }}</p>
+            {%- endif -%}
+          </a>
+        </article>
+        {%- endif -%}
+      </noscript>
+    </div>
   </div>
 
   <p class="sr-only" id="archivo-status" role="status" aria-live="polite"></p>
-</section>
+</article>
 
 <script type="application/json" id="archivo-items">
 [

@@ -4548,35 +4548,63 @@ body.umbral-page #art.umbral__chamber {
   transform: translateY(18px);
 }
 
-/* --- cita / rastro -------------------------------------------------------- */
+/* --- después del hero: rastro, archivo, rizoma --------------------------- */
 
-.umbral-quote {
+.umbral-entry {
   display: grid;
-  grid-template-columns: 6.5rem minmax(0, 1fr) auto;
+  grid-template-columns: 6.5rem minmax(0, 1fr);
   gap: clamp(1.5rem, 4vw, 3rem);
   align-items: start;
   max-width: 1100px;
   margin: 0 auto;
-  padding: clamp(4rem, 10vw, 8rem) clamp(1.25rem, 4vw, 2rem) clamp(2.5rem, 5vw, 4rem);
+  padding: clamp(2rem, 4vw, 3rem) clamp(1.25rem, 4vw, 2rem);
+}
+
+.umbral-entry--rastro {
+  padding-top: clamp(3rem, 6vw, 5rem);
   border-top: 1px solid var(--umbral-rule);
 }
 
-.umbral-quote__label,
-.umbral-quote__meta {
+.umbral-entry__margin {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+}
+
+.umbral-entry__label {
   margin: 0;
-  padding-top: 0.55rem;
+  padding: 0;
+  border: 0;
   font-family: var(--font-mono);
   font-size: 0.7rem;
-  letter-spacing: 0.16em;
+  font-weight: 400;
+  letter-spacing: 0.14em;
+  line-height: 1.4;
   text-transform: uppercase;
+  text-align: left;
+  color: var(--umbral-muted);
+}
+
+.umbral-entry__label a {
+  color: inherit;
+  text-decoration: none;
+}
+
+.umbral-entry__label a:hover,
+.umbral-entry__label a:focus-visible {
+  color: var(--umbral-trace);
+}
+
+.umbral-entry__meta {
+  margin: 0.35rem 0 0;
+  font-family: var(--font-mono);
+  font-size: 0.7rem;
+  letter-spacing: 0.06em;
+  line-height: 1.4;
   color: var(--umbral-faint);
 }
 
-.umbral-quote__meta {
-  text-align: right;
-}
-
-.umbral-quote__text {
+.umbral-entry__quote {
   max-width: 24ch;
   margin: 0;
   padding: 0;
@@ -4591,36 +4619,90 @@ body.umbral-page #art.umbral__chamber {
   white-space: pre-line;
 }
 
+.umbral-entry__body {
+  min-width: 0;
+}
+
+.umbral-entry__sigil {
+  margin-right: 0.35em;
+  font-size: 1em;
+  color: var(--umbral-faint);
+  vertical-align: -0.06em;
+}
+
+.umbral-rizoma {
+  display: grid;
+  grid-template-columns: minmax(0, 0.9fr) minmax(0, 1.1fr);
+  gap: clamp(2rem, 5vw, 4rem);
+  align-items: start;
+}
+
+.umbral-rizoma__lead {
+  max-width: 34ch;
+}
+
+.umbral-rizoma__desc {
+  margin: 0;
+  font-family: var(--font-serif);
+  font-size: clamp(1.05rem, 2vw, 1.25rem);
+  font-style: italic;
+  line-height: 1.45;
+  color: var(--umbral-dim);
+}
+
+.umbral-rizoma__index {
+  min-width: 0;
+}
+
+@media (max-width: 900px) {
+  .umbral-rizoma {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 1.75rem;
+  }
+}
+
+@media (max-width: 760px) {
+  .umbral-entry {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 0.9rem;
+    padding: clamp(1.75rem, 5vw, 2.5rem) clamp(1.25rem, 4vw, 2rem);
+  }
+
+  .umbral-entry--rastro {
+    padding-top: clamp(2.5rem, 7vw, 4rem);
+  }
+
+  .umbral-entry__margin {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) auto;
+    align-items: baseline;
+    gap: 0.1rem 1rem;
+  }
+
+  .umbral-entry__meta {
+    grid-column: 1;
+    margin-top: 0;
+  }
+
+  .umbral-entry__margin .archivo__again {
+    grid-column: 2;
+    grid-row: 1;
+    justify-self: end;
+    margin: 0;
+  }
+
+  .umbral-rizoma {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 1.75rem;
+  }
+}
+
 /* --- archivo: una pieza --------------------------------------------------- */
 
-body.umbral-page .archivo {
-  max-width: 1100px;
-  margin: 0 auto;
-  padding: clamp(2rem, 4vw, 3rem) clamp(1.25rem, 4vw, 2rem) clamp(2rem, 4vw, 3rem);
-}
-
-body.umbral-page .archivo__head {
-  display: flex;
-  align-items: baseline;
-  justify-content: space-between;
-  gap: 1.5rem;
-  margin-bottom: clamp(1.25rem, 2.5vw, 2rem);
-}
-
-body.umbral-page .archivo__title {
-  margin: 0;
-  padding: 0;
-  border: 0;
-  font-family: var(--font-serif);
-  font-size: clamp(1.5rem, 2.4vw, 2rem);
-  font-weight: 300;
-  letter-spacing: 0;
-  line-height: 1.1;
-  color: var(--umbral-ink);
-}
+/* --- archivo: una pieza --------------------------------------------------- */
 
 body.umbral-page .archivo__again {
-  margin: 0;
+  margin: clamp(0.75rem, 2vw, 1.1rem) 0 0;
   padding: 0.35rem 0;
   border: 0;
   border-bottom: 1px solid transparent;
@@ -4660,15 +4742,15 @@ body.umbral-page .archivo__pick.is-condensing {
 
 body.umbral-page .archivo__link {
   display: grid;
-  grid-template-columns: minmax(0, 7rem) minmax(0, 1fr);
-  column-gap: clamp(1.5rem, 4vw, 3rem);
-  align-items: start;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 0.85rem;
   color: inherit;
   text-decoration: none;
 }
 
 body.umbral-page .archivo__link--image {
-  grid-template-columns: minmax(0, 7rem) minmax(0, 1fr) minmax(0, 15rem);
+  grid-template-columns: minmax(0, 1fr) minmax(0, 15rem);
+  column-gap: clamp(1.5rem, 4vw, 3rem);
 }
 
 body.umbral-page .archivo__link:focus-visible {
@@ -4677,17 +4759,19 @@ body.umbral-page .archivo__link:focus-visible {
 }
 
 body.umbral-page .archivo__meta {
-  grid-column: 1;
-  grid-row: 1 / span 2;
   display: flex;
   flex-direction: column;
-  gap: 0.4rem;
-  margin: 0;
+  gap: 0.3rem;
+  margin: 0.35rem 0 0;
   font-family: var(--font-mono);
-  font-size: 0.72rem;
+  font-size: 0.7rem;
   letter-spacing: 0.12em;
   line-height: 1.5;
   text-transform: uppercase;
+}
+
+body.umbral-page .archivo__meta:empty {
+  display: none;
 }
 
 body.umbral-page .archivo__kind {
@@ -4731,11 +4815,10 @@ body.umbral-page .archivo__year {
 }
 
 body.umbral-page .archivo__piece {
-  grid-column: 2;
-  grid-row: 1;
+  grid-column: 1;
   margin: 0;
   font-family: var(--font-serif);
-  font-size: clamp(1.9rem, 4.2vw, 3.4rem);
+  font-size: clamp(2.2rem, 4.6vw, 3.7rem);
   font-weight: 300;
   font-style: normal;
   line-height: 1.05;
@@ -4746,10 +4829,9 @@ body.umbral-page .archivo__piece {
 }
 
 body.umbral-page .archivo__lead {
-  grid-column: 2;
-  grid-row: 2;
+  grid-column: 1;
   max-width: 62ch;
-  margin: 1rem 0 0;
+  margin: 0;
   font-family: var(--font-serif);
   font-style: italic;
   font-size: clamp(1rem, 1.5vw, 1.15rem);
@@ -4763,7 +4845,7 @@ body.umbral-page .archivo__lead {
 }
 
 body.umbral-page .archivo__plate {
-  grid-column: 3;
+  grid-column: 2;
   grid-row: 1 / span 2;
   align-self: start;
   margin: 0;
@@ -4792,11 +4874,11 @@ body.umbral-page .archivo__link:focus-visible .archivo__lead {
 
 @media (max-width: 900px) {
   body.umbral-page .archivo__link--image {
-    grid-template-columns: minmax(0, 7rem) minmax(0, 1fr);
+    grid-template-columns: minmax(0, 1fr);
   }
 
   body.umbral-page .archivo__plate {
-    grid-column: 1 / -1;
+    grid-column: 1;
     grid-row: 3;
     margin-top: 1.25rem;
     aspect-ratio: 16 / 9;
@@ -4804,35 +4886,8 @@ body.umbral-page .archivo__link:focus-visible .archivo__lead {
 }
 
 @media (max-width: 700px) {
-  body.umbral-page .archivo__link {
-    grid-template-columns: minmax(0, 1fr);
-  }
-
-  body.umbral-page .archivo__meta {
-    grid-column: 1;
-    grid-row: 1;
-    flex-direction: row;
-    align-items: baseline;
-    gap: 0.35rem 0.85rem;
-    margin-bottom: 0.85rem;
-  }
-
   body.umbral-page .archivo__piece {
-    grid-column: 1;
-    grid-row: 2;
-    font-size: clamp(1.7rem, 8vw, 2.5rem);
-  }
-
-  body.umbral-page .archivo__lead {
-    grid-column: 1;
-    grid-row: 3;
-    margin-top: 0.85rem;
-  }
-
-  body.umbral-page .archivo__plate {
-    grid-column: 1;
-    grid-row: 4;
-    margin-top: 1rem;
+    font-size: clamp(1.8rem, 8vw, 2.6rem);
   }
 }
 
@@ -4846,7 +4901,6 @@ body.umbral-page .archivo__link:focus-visible .archivo__lead {
 
 @media (prefers-reduced-motion: reduce) {
   body.umbral-page .archivo__pick,
-  body.umbral-page .archivo__pick::after,
   body.umbral-page .archivo__again,
   body.umbral-page .archivo__piece,
   body.umbral-page .archivo__lead {
@@ -4937,66 +4991,14 @@ body.umbral-page .archivo__link:focus-visible .archivo__lead {
 }
 
 /* Rizoma en portada: la sección destacada abre el archivo, no lo cierra. */
-.umbral-feature {
-  max-width: 1100px;
-  margin: 0 auto;
-  padding: clamp(2.5rem, 5vw, 4rem) clamp(1.25rem, 4vw, 2rem);
-}
-
-.umbral-feature__grid {
-  display: grid;
-  grid-template-columns: minmax(0, 0.9fr) minmax(0, 1.1fr);
-  gap: clamp(2rem, 6vw, 5rem);
-  align-items: start;
-}
-
-.umbral-feature__title {
-  display: flex;
-  align-items: baseline;
-  flex-wrap: wrap;
-  gap: 0.35rem 0.55rem;
-  margin: 0 0 0.85rem;
-  padding: 0;
-  border: 0;
-  font-family: var(--font-serif);
-  font-size: clamp(1.5rem, 2.4vw, 2rem);
-  font-weight: 300;
-  line-height: 1.1;
-  letter-spacing: 0;
-  text-align: left;
-  color: var(--umbral-ink);
-}
-
-.umbral-feature__glyph {
-  font-size: 0.42em;
-  color: var(--umbral-trace);
-}
-
-.umbral-feature__title a {
-  color: inherit;
-  text-decoration: none;
-}
-
-.umbral-feature__title a:hover,
-.umbral-feature__title a:focus-visible {
-  color: var(--umbral-trace);
-}
-
-.umbral-feature__desc {
-  max-width: 32ch;
-  margin: 0 0 1.6rem;
-  font-family: var(--font-serif);
-  font-size: clamp(1.05rem, 2vw, 1.25rem);
-  font-style: italic;
-  line-height: 1.45;
-  color: var(--umbral-dim);
-}
+/* --- rizoma en la home ---------------------------------------------------- */
 
 .umbral-feature__enter {
   display: inline-flex;
   align-items: center;
   gap: 0.45rem;
   min-height: 44px;
+  margin-top: 1.1rem;
   font-family: var(--font-mono);
   font-size: 0.7rem;
   letter-spacing: 0.12em;
@@ -5027,11 +5029,6 @@ body.umbral-page .archivo__link:focus-visible .archivo__lead {
   margin: 0;
   padding: 0;
   list-style: none;
-  border-top: 1px solid var(--umbral-rule-faint);
-}
-
-.umbral-feature__item {
-  border-bottom: 1px solid var(--umbral-rule-faint);
 }
 
 .umbral-feature__item a {
@@ -5041,7 +5038,7 @@ body.umbral-page .archivo__link:focus-visible .archivo__lead {
     "num name"
     "num meta";
   gap: 0.15rem 0.9rem;
-  padding: 1.05rem 0;
+  padding: 0.9rem 0;
   color: inherit;
   text-decoration: none;
 }
@@ -5068,7 +5065,7 @@ body.umbral-page .archivo__link:focus-visible .archivo__lead {
 .umbral-feature__meta {
   grid-area: meta;
   font-family: var(--font-mono);
-  font-size: 0.78rem;
+  font-size: 0.7rem;
   line-height: 1.4;
   color: var(--umbral-muted);
 }
@@ -5080,7 +5077,7 @@ body.umbral-page .archivo__link:focus-visible .archivo__lead {
 
 .umbral-feature__nodes {
   display: inline-block;
-  margin-top: 1rem;
+  margin-top: 0.85rem;
   padding-bottom: 0.2rem;
   font-family: var(--font-mono);
   font-size: 0.7rem;
@@ -5097,17 +5094,6 @@ body.umbral-page .archivo__link:focus-visible .archivo__lead {
 .umbral-feature__nodes:focus-visible {
   color: var(--umbral-ink);
   border-bottom-color: var(--umbral-trace);
-}
-
-@media (max-width: 760px) {
-  .umbral-feature__grid {
-    grid-template-columns: minmax(0, 1fr);
-    gap: 2rem;
-  }
-
-  .umbral-feature__desc {
-    max-width: 46ch;
-  }
 }
 
 /* --- pie ------------------------------------------------------------------ */
@@ -5154,21 +5140,6 @@ body.umbral-page .archivo__link:focus-visible .archivo__lead {
 /* --- adaptación ----------------------------------------------------------- */
 
 @media (max-width: 900px) {
-  .umbral-quote {
-    grid-template-columns: minmax(0, 1fr);
-    gap: 1.2rem;
-  }
-
-  .umbral-quote__label,
-  .umbral-quote__meta {
-    padding-top: 0;
-  }
-
-  .umbral-quote__meta {
-    order: 3;
-    text-align: left;
-  }
-
   .umbral-exits__list {
     grid-template-columns: minmax(0, 1fr);
   }
@@ -5193,10 +5164,6 @@ body.umbral-page .archivo__link:focus-visible .archivo__lead {
 
   .umbral__nav a {
     font-size: 0.84rem;
-  }
-
-  .umbral-quote__text {
-    font-size: clamp(1.4rem, 7vw, 2rem);
   }
 
   .umbral-foot {

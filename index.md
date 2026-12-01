@@ -12,7 +12,7 @@ main_class: umbral-main
 {% assign secondary_nav = site.data.navigation | where_exp: "item", "item.primary != true and item.hidden != true" %}
 
 <div markdown="0">
-  <a class="umbral-skip" href="#archivo">Saltar al contenido</a>
+  <a class="umbral-skip" href="#rastro">Saltar al contenido</a>
 </div>
 
 <div class="umbral" id="umbral">
@@ -40,7 +40,7 @@ main_class: umbral-main
         {% endfor %}
       </div>
     </nav>
-    <a class="umbral__descent" href="#archivo">
+    <a class="umbral__descent" href="#rastro">
       <span>Descender</span>
       <svg width="12" height="26" viewBox="0 0 12 26" fill="none" aria-hidden="true" focusable="false">
         <path d="M6 0v24M1 19l5 5 5-5" stroke="currentColor" stroke-width="1"/>
@@ -69,13 +69,16 @@ main_class: umbral-main
   {%- if _quote_year.size != 4 or _quote_year_num <= 2000 -%}
     {%- if _quote_first.date -%}{%- assign _quote_year = _quote_first.date | date: "%Y" -%}{%- else -%}{%- assign _quote_year = "" -%}{%- endif -%}
   {%- endif %}
-<section class="umbral-quote" id="rastro" aria-label="Rastro del archivo">
-  <p class="umbral-quote__label" translate="no">Rastro</p>
-  <blockquote class="umbral-quote__text">{{ _quote_text | escape }}</blockquote>
-  {%- if _quote_year != "" %}
-  <p class="umbral-quote__meta" translate="no">{{ _quote_year }}</p>
-  {%- endif %}
-</section>
+<div class="umbral-after">
+<article class="umbral-entry umbral-entry--rastro" id="rastro" aria-label="Rastro del archivo">
+  <div class="umbral-entry__margin">
+    <p class="umbral-entry__label" translate="no">Rastro</p>
+    {%- if _quote_year != "" %}
+    <p class="umbral-entry__meta" translate="no">{{ _quote_year }}</p>
+    {%- endif %}
+  </div>
+  <blockquote class="umbral-entry__quote">{{ _quote_text | escape }}</blockquote>
+</article>
 
 <script type="application/json" id="home-quote-pool">
 [
@@ -105,6 +108,7 @@ main_class: umbral-main
 {% include archivo.html %}
 
 {% include home-featured.html %}
+</div>
 
 <footer class="umbral-foot">
   <p>CENIZAS · <span translate="no">archivo de trazas</span></p>
