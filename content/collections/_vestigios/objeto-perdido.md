@@ -3,6 +3,10 @@ layout: default
 title: "Objeto sin nombre"
 date: 2025-04-22
 image: /assets/media/images/object-000.png
+kind: "OBJETO"
+support: "hallazgo"
+state: "sin origen"
+fragment: "“No sé qué es. No sé de dónde viene.”"
 ---
 
 Un objeto que encontré.  

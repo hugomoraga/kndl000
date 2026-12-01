@@ -35,7 +35,7 @@ es la lectura de esa propiedad.
 | Código | La operación | Bus + banco de pruebas |
 | Dispositivos | La versión y el estado | Atelier + tabla de versiones |
 | Diario | El registro | Logbook |
-| Vestigios | El residuo | Estante de objetos encontrados |
+| Vestigios | El residuo | Registro de recuperación: ID, soporte, estado y fragmento |
 | Música | La escucha | Cuaderno de escucha |
 | Rizoma | La deriva | Mapa externo; índice y enlaces |
 

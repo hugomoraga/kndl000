@@ -2,6 +2,10 @@
 layout: default
 title: "Nota en el teléfono"
 date: 2025-03-10
+kind: "TEXTO"
+support: "teléfono"
+state: "inconclusa"
+fragment: "“Siento que hay algo que quiero decir, pero no sé cómo. Las palabras se me escapan como…”"
 ---
 
 Nota guardada en el teléfono.  

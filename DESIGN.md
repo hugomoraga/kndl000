@@ -372,9 +372,15 @@ Todo es recto: radios de 0px, reglas de 1px, bordes completos cuando existen. La
 ### Diario, Vestigios y Música
 - **Fechas:** todas las fechas de metadatos usan `YYYY-MM-DD` en mono. El año suelto queda solo para la cita de la home.
 - **Diario:** fecha en columna mono, título serif y extracto en itálica. El título es la única puerta; no hay `Ver más`, borde ámbar ni tarjeta.
-- **Vestigios:** el título es `h2` (sin saltar de `h1` a `h3`), fecha mono, cuerpo dim y una sola puerta. La imagen no lleva radio.
 - **Música:** títulos de sección, géneros y descripciones suben a contraste AA; las descripciones se limitan a 65ch y no bajan de 14px.
 - **Fondo:** las interiores comparten Chamber Black; ya no conviven `#0e0e0e` y `#060708`.
+
+### Vestigios — registro de recuperación
+- **Structure:** cada resto es un registro con ID (`V.01`), fecha, soporte, estado y un fragmento recuperado. La evidencia visual va en miniatura 4:3 al margen derecho.
+- **Spine:** una hairline vertical continua separa metadatos de contenido; no hay reglas horizontales por registro. La lista abre con una hairline superior.
+- **Meta:** mono de 0.7rem; `kind` y `support` en dim/faint, `state` en Trace Cyan con punto de 5px. Hermes se firma con `∴` en ámbar.
+- **Fragment:** cita textual en serif itálica, máximo 58ch; nunca se inventa.
+- **Mobile:** metadatos en fila, contenido debajo, espina oculta; la evidencia se limita a 18rem.
 
 **The One Date Rule.** Una fecha de archivo se escribe `YYYY-MM-DD` en mono. Si solo hay año, es una etiqueta de época, no una fecha.
 

@@ -3,6 +3,10 @@ layout: default
 title: Fotografía sin fecha
 image: /assets/media/images/IMG_6302.jpg
 date: 2025-02-03T00:00:00.000Z
+kind: "IMAGEN"
+support: "cámara"
+state: "sin fecha"
+fragment: "“Una imagen que no recuerdo tomar.”"
 ---
 
 Una imagen que no recuerdo tomar.\

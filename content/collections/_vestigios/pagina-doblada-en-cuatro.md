@@ -3,6 +3,10 @@ layout: default
 title: "Página doblada en cuatro"
 date: 2026-06-15
 hermes: true
+kind: "TEXTO"
+support: "libro"
+state: "parcial"
+fragment: "“…lo que escribí aquella noche no era para nadie, y por eso sigue siendo mío…”"
 ---
 
 <!-- ∴ HERMES · segundo vestigio firmado · 2026-06-15 -->

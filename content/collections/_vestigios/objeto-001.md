@@ -4,6 +4,10 @@ title: Fragmento de papel
 image: ''
 date: 2025-01-15
 hermes: false
+kind: "TEXTO"
+support: "papel"
+state: "ilegible"
+fragment: "“…no sé si esto lo escribí para mí, para ella, o para el olvido…”"
 ---
 
 Encontrado en la calle.  

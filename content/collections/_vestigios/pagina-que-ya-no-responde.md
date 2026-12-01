@@ -3,6 +3,10 @@ layout: default
 title: "Página que ya no responde"
 date: 2026-06-15
 hermes: true
+kind: "URL"
+support: "DNS"
+state: "caída"
+fragment: "“El servidor no responde.” “DNS_PROBE_FINISHED_NXDOMAIN”"
 ---
 
 <!-- ∴ HERMES · primer vestigio firmado · 2026-06-15 -->

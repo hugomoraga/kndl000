@@ -1357,41 +1357,243 @@ body.reading-melange .page-title .page-title__sigil {
   }
 }
 
-/* Vestigios — refactor de estilos inline de vestigios/index.md */
-.vestigio {
-  margin: 3rem 0;
-  padding: 1.5rem;
-  border-left: 1px solid #333;
+/* Vestigios — registro de recuperación */
+.vestigios-index {
+  max-width: 1000px;
+  margin: 0 auto;
 }
 
-.vestigio__title-link {
+.vestigios-lede {
+  max-width: 58ch;
+  margin: 0 0 0.75rem;
+  font-family: var(--font-serif);
+  font-size: clamp(1.1rem, 2vw, 1.35rem);
+  font-style: italic;
+  line-height: 1.45;
+  color: var(--umbral-dim);
+}
+
+.vestigios-registry {
+  margin: 0 0 clamp(2rem, 4vw, 2.75rem);
+  font-family: var(--font-mono);
+  font-size: 0.7rem;
+  letter-spacing: 0.12em;
+  line-height: 1.5;
+  text-transform: uppercase;
+  color: var(--umbral-faint);
+}
+
+.vestigios-list {
+  position: relative;
+}
+
+.vestigios-list::before {
+  content: "";
+  position: absolute;
+  top: 0;
+  right: 0;
+  left: 0;
+  height: 1px;
+  background: var(--umbral-rule);
+}
+
+.vestigio {
+  margin: 0;
+}
+
+.vestigio__link {
+  position: relative;
+  display: grid;
+  grid-template-columns: 6.5rem minmax(0, 1fr) auto;
+  align-items: start;
+  color: inherit;
   text-decoration: none;
 }
 
-.vestigio__title {
-  margin-top: 0;
-  color: #888;
-  font-size: 1rem;
-  font-weight: normal;
+.vestigio__link::before {
+  content: "";
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  left: 6.5rem;
+  width: 1px;
+  background: var(--umbral-rule);
+}
+
+.vestigio__meta {
+  display: flex;
+  flex-direction: column;
+  gap: 0.3rem;
+  padding: 1.5rem 1.5rem 1.5rem 0;
+  font-family: var(--font-mono);
+  line-height: 1.4;
+}
+
+.vestigio__id {
+  font-size: 0.75rem;
+  letter-spacing: 0.08em;
+  color: var(--umbral-ink);
 }
 
 .vestigio__date {
-  color: #444;
-  font-size: 0.85rem;
+  font-size: 0.7rem;
+  letter-spacing: 0.04em;
+  color: var(--umbral-faint);
 }
 
-.vestigio__sigil {
-  color: #c9a86b;
-  font-style: normal;
-  font-weight: 500;
-  margin-right: 0.35em;
+.vestigio__hermes {
+  margin-top: 0.35rem;
+  font-family: var(--font-serif);
+  font-size: 1rem;
   letter-spacing: 0.05em;
+  color: var(--umbral-ember);
+}
+
+.vestigio__main {
+  min-width: 0;
+  padding: 1.5rem 0 1.5rem 1.5rem;
+}
+
+.vestigio__tags {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.35rem 0.8rem;
+  margin: 0 0 0.5rem;
+  font-family: var(--font-mono);
+  font-size: 0.7rem;
+  letter-spacing: 0.08em;
+  line-height: 1.4;
+  text-transform: uppercase;
+  color: var(--umbral-muted);
+}
+
+.vestigio__kind {
+  color: var(--umbral-dim);
+}
+
+.vestigio__support {
+  color: var(--umbral-faint);
+}
+
+.vestigio__state {
+  color: var(--umbral-trace);
+}
+
+.vestigio__state::before {
+  content: "";
+  display: inline-block;
+  width: 5px;
+  height: 5px;
+  margin-right: 0.45rem;
+  border-radius: 50%;
+  background: currentColor;
+  vertical-align: middle;
+  opacity: 0.85;
+}
+
+.vestigio__title {
+  margin: 0;
+  padding: 0;
+  border: 0;
+  font-family: var(--font-serif);
+  font-size: clamp(1.35rem, 2.4vw, 1.7rem);
+  font-weight: 400;
+  line-height: 1.2;
+  color: var(--umbral-ink);
   transition: color 0.2s ease;
 }
 
-.vestigio__title-link:hover .vestigio__sigil,
-.vestigio__title-link:focus .vestigio__sigil {
-  color: #e0c08a;
+.vestigio__fragment {
+  max-width: 58ch;
+  margin: 0.6rem 0 0;
+  font-family: var(--font-serif);
+  font-size: clamp(1rem, 1.6vw, 1.1rem);
+  font-style: italic;
+  line-height: 1.5;
+  color: var(--umbral-dim);
+  white-space: pre-line;
+}
+
+.vestigio__open {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.45rem;
+  margin-top: 0.8rem;
+  font-family: var(--font-mono);
+  font-size: 0.7rem;
+  letter-spacing: 0.12em;
+  line-height: 1.4;
+  text-transform: uppercase;
+  color: var(--umbral-muted);
+  transition: color 0.2s ease;
+}
+
+.vestigio__evidence {
+  width: clamp(6.5rem, 12vw, 9rem);
+  aspect-ratio: 4 / 3;
+  margin: 1.5rem 0 1.5rem 1.5rem;
+  overflow: hidden;
+  border: 1px solid var(--umbral-rule-faint);
+  background: var(--umbral-bg);
+}
+
+.vestigio__evidence img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  opacity: 0.9;
+  transition: opacity 0.2s ease;
+}
+
+.vestigio__link:hover .vestigio__title,
+.vestigio__link:focus-visible .vestigio__title {
+  color: var(--umbral-trace);
+}
+
+.vestigio__link:hover .vestigio__open,
+.vestigio__link:focus-visible .vestigio__open {
+  color: var(--umbral-ink);
+}
+
+.vestigio__link:hover .vestigio__evidence img,
+.vestigio__link:focus-visible .vestigio__evidence img {
+  opacity: 1;
+}
+
+.vestigio__link:focus-visible {
+  outline: 1px solid var(--umbral-trace);
+  outline-offset: 4px;
+}
+
+@media (max-width: 760px) {
+  .vestigio__link {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .vestigio__link::before {
+    display: none;
+  }
+
+  .vestigio__meta {
+    flex-direction: row;
+    align-items: baseline;
+    gap: 0.5rem 0.9rem;
+    padding: 1.25rem 0 0;
+  }
+
+  .vestigio__hermes {
+    margin-top: 0;
+  }
+
+  .vestigio__main {
+    padding: 0.75rem 0 1.25rem;
+  }
+
+  .vestigio__evidence {
+    width: min(18rem, 100%);
+    margin: 0 0 1.25rem;
+  }
 }
 
 /* Código — listado en /codigo/ */
@@ -1721,35 +1923,6 @@ body.reading-melange .page-title .page-title__sigil {
 
 .imagen-page__body {
   margin-top: 2rem;
-}
-
-.vestigio__image {
-  display: block;
-  max-width: 100%;
-  height: auto;
-  margin: 1rem 0;
-  opacity: 0.7;
-  border-radius: 4px;
-}
-
-.vestigio__body {
-  color: #666;
-  font-size: 0.9rem;
-  line-height: 1.6;
-}
-
-.vestigio__more {
-  color: #444;
-  font-size: 0.85rem;
-  text-decoration: none;
-  margin-top: 0.5rem;
-  display: inline-block;
-}
-
-.vestigio__sep {
-  border: none;
-  border-top: 1px solid #222;
-  margin: 2rem 0;
 }
 
 /* Smartphone: títulos de sección (y cabecera de página) centrados */
@@ -10289,50 +10462,6 @@ body.vestigios-page {
 }
 
 /* Vestigios — restos legibles y una sola puerta. */
-body.vestigios-page blockquote {
-  border-left: 1px solid var(--umbral-rule);
-  color: var(--umbral-dim);
-}
-
-body.vestigios-page .vestigio {
-  border-left: 1px solid var(--umbral-rule);
-}
-
-body.vestigios-page .vestigio__title {
-  margin: 0;
-  padding: 0;
-  border: 0;
-  color: var(--umbral-ink);
-  font-family: var(--font-serif);
-  font-size: 1.15rem;
-  font-weight: 400;
-  line-height: 1.25;
-}
-
-body.vestigios-page .vestigio__title-link:hover .vestigio__title,
-body.vestigios-page .vestigio__title-link:focus-visible .vestigio__title {
-  color: var(--umbral-trace);
-}
-
-body.vestigios-page .vestigio__date {
-  margin-left: 0.55em;
-  color: var(--umbral-muted);
-  font-family: var(--font-mono);
-  font-size: 0.7rem;
-  letter-spacing: 0.06em;
-}
-
-body.vestigios-page .vestigio__body {
-  margin-top: 0.65rem;
-  color: var(--umbral-dim);
-  font-size: 1rem;
-  line-height: 1.65;
-}
-
-body.vestigios-page .vestigio__image {
-  border-radius: 0;
-}
-
 /* Música — contraste y medida de lectura. */
 .musica-page__section-title {
   color: var(--umbral-dim);
@@ -10437,8 +10566,7 @@ body.vestigios-page .vestigio__image {
 .rastros-lead,
 .rastros-year,
 .reading-lede,
-.imaginario-detail__note,
-.vestigio__body {
+.imaginario-detail__note {
   max-width: var(--prose-measure);
   margin-right: 0;
   margin-left: 0;
