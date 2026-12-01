@@ -6881,7 +6881,7 @@ body.imaginario-detail .page-title .init a:hover {
 .imaginario-viewer__figure--foto,
 .imaginario-viewer__figure--gif,
 .imaginario-viewer__figure--escaneo {
-  width: fit-content;
+  width: 100%;
   max-width: 100%;
   margin: 0 auto;
 }

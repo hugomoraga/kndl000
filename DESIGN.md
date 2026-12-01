@@ -241,7 +241,7 @@ La cita usa tres columnas —label marginal, texto y puntos de navegación— qu
 
 Código usa una columna de 1100px. El índice es un rack de cuatro columnas —dirección, nodo del bus, cuerpo, lenguaje/estado— que colapsa a un rail de 1.5rem con dirección, título, concepto y meta apilados. El detalle comparte la misma columna y el mismo padding que el índice; el banco de pruebas ocupa el ancho completo.
 
-Imaginario usa una columna de 1200px. El índice es una hoja de contactos de tres columnas (dos en tablet, una en móvil), con gutters de 1px y placas de 4:3. El detalle es una mesa de luz: la foto usa su tamaño intrínseco, limitada por `max-width: 100%` y `max-height: min(80vh, 56rem)`, y el marco se ajusta y queda centrado; video y embed conservan el ancho del visor. Caption y nota van en una columna de 62ch.
+Imaginario usa una columna de 1200px. El índice es una hoja de contactos de tres columnas (dos en tablet, una en móvil), con gutters de 1px y placas de 4:3. El detalle es una mesa de luz: el marco ocupa el ancho del visor y la foto usa su tamaño intrínseco, limitada por `max-width: 100%` y `max-height: min(80vh, 56rem)`, centrada sobre franjas de Viewer Black que llegan hasta los bordes del contenedor. Video y embed conservan el ancho del visor. Caption y nota van en una columna de 62ch.
 
 El ritmo vertical es generoso: 3–5rem entre bandas, 5–8rem en los cierres de sección. Siempre hay más aire arriba de un encabezado que debajo.
 
