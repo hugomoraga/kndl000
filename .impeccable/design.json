@@ -365,9 +365,9 @@
       "name": "Imaginario Light Table",
       "kind": "custom",
       "refersTo": "light-table",
-      "description": "Visor de medios de Imaginario: imagen, video, gif o embed generativo, metadata, anterior/siguiente con contador y flechas de teclado.",
+      "description": "Visor de medios de Imaginario: foto a tamaño intrínseco, centrada y limitada por alto; video y embed conservan el ancho. Metadata, anterior/siguiente con contador y flechas de teclado.",
       "html": "<article class=\"ds-light\"><p class=\"ds-light-meta\"><span>foto</span><span>2025-06-20</span><span>Mirador Capuliyoc</span></p><figure><img src=\"/assets/media/images/IMG_6076.jpg\" alt=\"Ascenso\"><figcaption>Mirador Capuliyoc</figcaption></figure></article>",
-      "css": ".ds-light { color:#e9e6dc; } .ds-light-meta { display:flex; flex-wrap:wrap; gap:0.5rem 1rem; margin:0 0 2rem; font-family:JetBrains Mono, monospace; font-size:0.7rem; letter-spacing:0.1em; text-transform:lowercase; color:#7f8a88; } .ds-light-meta span:first-child { color:#9fc6c9; text-transform:uppercase; } .ds-light figure { margin:0; border:1px solid rgba(233,230,220,0.12); background:#0a0c0d; overflow:hidden; } .ds-light img { display:block; width:100%; height:auto; } .ds-light figcaption { margin:0; padding:0.9rem 1rem 1rem; border-top:1px solid rgba(233,230,220,0.07); font-family:Newsreader, Georgia, serif; font-size:0.9rem; font-style:italic; color:#9aa3a1; }"
+      "css": ".ds-light { color:#e9e6dc; } .ds-light-meta { display:flex; flex-wrap:wrap; gap:0.5rem 1rem; margin:0 0 2rem; font-family:JetBrains Mono, monospace; font-size:0.7rem; letter-spacing:0.1em; text-transform:lowercase; color:#7f8a88; } .ds-light-meta span:first-child { color:#9fc6c9; text-transform:uppercase; } .ds-light figure { width:fit-content; max-width:100%; margin:0 auto; border:1px solid rgba(233,230,220,0.12); background:#0a0c0d; overflow:hidden; } .ds-light img { display:block; width:auto; max-width:100%; max-height:min(80vh,56rem); height:auto; margin:0 auto; } .ds-light figcaption { margin:0; padding:0.9rem 1rem 1rem; border-top:1px solid rgba(233,230,220,0.07); font-family:Newsreader, Georgia, serif; font-size:0.9rem; font-style:italic; color:#9aa3a1; }"
     },
     {
       "name": "Reading Frame",

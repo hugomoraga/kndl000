@@ -34,7 +34,7 @@
     </p>
 
     <article class="imaginario-viewer">
-      <figure class="imaginario-viewer__figure">
+      <figure class="imaginario-viewer__figure imaginario-viewer__figure--{{ media_type }}">
         {% if media_type == "video" %}
           {% if page.media_embed %}
             <div class="imaginario-viewer__embed">{{ page.media_embed }}</div>

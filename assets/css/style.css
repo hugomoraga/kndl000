@@ -6877,6 +6877,25 @@ body.imaginario-detail .page-title .init a:hover {
   height: auto;
 }
 
+/* Foto, gif y escaneo: tamaño intrínseco, sin forzar el ancho del visor. */
+.imaginario-viewer__figure--foto,
+.imaginario-viewer__figure--gif,
+.imaginario-viewer__figure--escaneo {
+  width: fit-content;
+  max-width: 100%;
+  margin: 0 auto;
+}
+
+.imaginario-viewer__figure--foto .imaginario-viewer__media,
+.imaginario-viewer__figure--gif .imaginario-viewer__media,
+.imaginario-viewer__figure--escaneo .imaginario-viewer__media {
+  width: auto;
+  max-width: 100%;
+  max-height: min(80vh, 56rem);
+  height: auto;
+  margin: 0 auto;
+}
+
 .imaginario-viewer__frame {
   display: block;
   width: 100%;
