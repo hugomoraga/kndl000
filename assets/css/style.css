@@ -4673,6 +4673,10 @@ body.umbral-page .archivo__link {
   text-decoration: none;
 }
 
+body.umbral-page .archivo__link--image {
+  grid-template-columns: minmax(0, 7rem) minmax(0, 1fr) minmax(0, 15rem);
+}
+
 body.umbral-page .archivo__link:focus-visible {
   outline: 1px solid var(--umbral-trace);
   outline-offset: 6px;
@@ -4720,6 +4724,14 @@ body.umbral-page .archivo__kind[data-kind="Reporte"] {
   color: #8fa4bd;
 }
 
+body.umbral-page .archivo__kind[data-kind="Imagen"] {
+  color: var(--umbral-muted);
+}
+
+body.umbral-page .archivo__kind[data-kind="Dispositivo"] {
+  color: var(--umbral-trace);
+}
+
 body.umbral-page .archivo__year {
   color: var(--umbral-faint);
 }
@@ -4756,6 +4768,24 @@ body.umbral-page .archivo__lead {
   transition: color 0.3s ease;
 }
 
+body.umbral-page .archivo__plate {
+  grid-column: 3;
+  grid-row: 1 / span 2;
+  align-self: start;
+  margin: 0;
+  overflow: hidden;
+  aspect-ratio: 4 / 3;
+  border: 1px solid var(--umbral-rule-faint);
+  background: var(--umbral-bg);
+}
+
+body.umbral-page .archivo__plate img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
 body.umbral-page .archivo__link:hover .archivo__piece,
 body.umbral-page .archivo__link:focus-visible .archivo__piece {
   color: #f2efe6;
@@ -4764,6 +4794,19 @@ body.umbral-page .archivo__link:focus-visible .archivo__piece {
 body.umbral-page .archivo__link:hover .archivo__lead,
 body.umbral-page .archivo__link:focus-visible .archivo__lead {
   color: #b8c0bd;
+}
+
+@media (max-width: 900px) {
+  body.umbral-page .archivo__link--image {
+    grid-template-columns: minmax(0, 7rem) minmax(0, 1fr);
+  }
+
+  body.umbral-page .archivo__plate {
+    grid-column: 1 / -1;
+    grid-row: 3;
+    margin-top: 1.25rem;
+    aspect-ratio: 16 / 9;
+  }
 }
 
 @media (max-width: 700px) {
@@ -4790,6 +4833,12 @@ body.umbral-page .archivo__link:focus-visible .archivo__lead {
     grid-column: 1;
     grid-row: 3;
     margin-top: 0.85rem;
+  }
+
+  body.umbral-page .archivo__plate {
+    grid-column: 1;
+    grid-row: 4;
+    margin-top: 1rem;
   }
 }
 
@@ -4917,10 +4966,10 @@ body.umbral-page .archivo__link:focus-visible .archivo__lead {
   padding: 0;
   border: 0;
   font-family: var(--font-serif);
-  font-size: clamp(2.6rem, 6vw, 4.2rem);
+  font-size: clamp(1.5rem, 2.4vw, 2rem);
   font-weight: 300;
-  line-height: 0.98;
-  letter-spacing: -0.01em;
+  line-height: 1.1;
+  letter-spacing: 0;
   text-align: left;
   color: var(--umbral-ink);
 }

@@ -346,7 +346,7 @@
   if (!Array.isArray(items) || items.length === 0) return;
 
   // Un pool por tipo: el sorteo pesa igual a cada sección, no a su cantidad
-  // de piezas. Así Código no tapa a Poemas ni a Melange.
+  // de piezas. Así Código no tapa a Poemas, Melange, Imaginario ni Dispositivos.
   var pools = {};
   items.forEach(function (item) {
     var kind = item.kind != null ? String(item.kind) : "Archivo";
@@ -364,6 +364,10 @@
     var d = document.createElement("div");
     d.textContent = s;
     return d.innerHTML;
+  }
+
+  function escapeAttr(s) {
+    return escapeHtml(s).replace(/"/g, "&quot;");
   }
 
   function cleanText(s) {
@@ -393,17 +397,21 @@
     var lead = cleanText(item.lead);
     var year = item.year != null ? cleanText(item.year) : "";
     var href = item.href != null ? String(item.href) : "#";
+    var image = item.image != null ? String(item.image) : "";
+    var imageAlt = item.imageAlt != null ? cleanText(item.imageAlt) : title;
 
     elRoot.innerHTML =
       '<article class="archivo__item">' +
-      '<a class="archivo__link" href="' +
-      escapeHtml(href) +
+      '<a class="archivo__link' +
+      (image ? " archivo__link--image" : "") +
+      '" href="' +
+      escapeAttr(href) +
       '" aria-label="' +
-      escapeHtml(kind + ": " + title) +
+      escapeAttr(kind + ": " + title) +
       '">' +
       '<p class="archivo__meta">' +
       '<span class="archivo__kind" data-kind="' +
-      escapeHtml(kind) +
+      escapeAttr(kind) +
       '">' +
       escapeHtml(kind) +
       "</span>" +
@@ -414,6 +422,13 @@
       "</h3>" +
       (lead
         ? '<p class="archivo__lead">' + escapeHtml(lead) + "</p>"
+        : "") +
+      (image
+        ? '<figure class="archivo__plate"><img src="' +
+          escapeAttr(image) +
+          '" alt="' +
+          escapeAttr(imageAlt) +
+          '" loading="lazy" decoding="async"></figure>'
         : "") +
       "</a>" +
       "</article>";

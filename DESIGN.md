@@ -236,7 +236,7 @@ Paleta de cámara: un negro con una pizca de azul, marfil frío para la voz y do
 
 El hero ocupa `100svh` y se organiza en dos filas: escena central y pie de navegación. La escena centra el título; la línea umbral nace en el centro del título y se extiende a `100vw`. Debajo, el contenido respira en una columna máxima de 1100px con padding lateral fluido.
 
-La cita usa una retícula de tres columnas —label, texto, año— que colapsa a una columna por debajo de 900px. El texto sale de los rastros marcados con `home_quote`; el HTML deja la cita más reciente como fallback sin JavaScript y `home-quote.js` rota el pool en cada visita. Archivo muestra una sola pieza editorial sorteada, no una lista ni una cuadrícula: una placa entre reglas capilares, con tipo y año en la columna izquierda y título más primera línea en la derecha; en móvil se apila. Umbrales se reparte en dos columnas con reglas capilares y pasa a una sola columna en pantallas estrechas. La navegación del hero es una fila flexible; en móvil se convierte en una retícula de 3×2 para no dejar un enlace huérfano.
+La cita usa una retícula de tres columnas —label, texto, año— que colapsa a una columna por debajo de 900px. El texto sale de los rastros marcados con `home_quote`; el HTML deja la cita más reciente como fallback sin JavaScript y `home-quote.js` rota el pool en cada visita. Archivo abre la zona de contenido: muestra una sola pieza editorial sorteada, no una lista ni una cuadrícula. La placa va entre reglas capilares, con tipo y año en la columna izquierda, título y primera línea en el centro, y una miniatura 4:3 a la derecha cuando la pieza es una imagen; en móvil se apila. Rizoma cierra la home como deriva secundaria, a escala de sección. Umbrales se reparte en dos columnas con reglas capilares y pasa a una sola columna en pantallas estrechas. La navegación del hero es una fila flexible; en móvil se convierte en una retícula de 3×2 para no dejar un enlace huérfano.
 
 Código usa una columna de 1100px. El índice es un rack de cuatro columnas —dirección, nodo del bus, cuerpo, lenguaje/estado— que colapsa a un rail de 1.5rem con dirección, título, concepto y meta apilados. El detalle comparte la misma columna y el mismo padding que el índice; el banco de pruebas ocupa el ancho completo.
 
@@ -287,8 +287,8 @@ Todo es recto: radios de 0px, reglas de 1px, bordes completos cuando existen. La
 - **Focus:** outline cian de 1px con offset de 4px.
 
 ### Archivo — una pieza
-- **Structure:** una sola pieza por visita: «Archivo» en serif abre la sección; debajo, una placa entre reglas capilares con tipo y año en la columna izquierda, y título más primera línea en la derecha. Toda la placa es el enlace.
-- **Meta:** tipo y año, con punto de 5px en mono de 0.72rem. Colores semánticos: cian para Código, cinabrio para Poema, cobalto para Reporte. El diario y los rastros no entran; los reportes Melange solo entran cuando están publicados.
+- **Structure:** una sola pieza por visita: «Archivo» en serif abre la sección; debajo, una placa entre reglas capilares con tipo y año en la columna izquierda, título más primera línea en el centro y, si la pieza es una imagen, una miniatura 4:3 a la derecha. Toda la placa es el enlace.
+- **Meta:** tipo y año, con punto de 5px en mono de 0.72rem. Colores semánticos: cian para Código y Dispositivo, cinabrio para Poema, cobalto para Reporte, gris umbral para Imagen. El diario y los rastros no entran; los reportes Melange publicados, las imágenes y los dispositivos sí.
 - **Sorteo:** se elige primero un tipo y después una pieza, para que ninguna sección domine por cantidad; `Otra pieza` vuelve a sortear sin repetir la pieza anterior.
 - **Hover:** una traza cian de 1px crece sobre la base de la placa, el título sube a marfil y la primera línea se aclara.
 

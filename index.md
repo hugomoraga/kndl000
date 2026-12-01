@@ -102,9 +102,9 @@ main_class: umbral-main
 <script src="{{ '/assets/js/core/home-quote.js' | relative_url }}" defer></script>
 {%- endif -%}
 
-{% include home-featured.html %}
-
 {% include archivo.html %}
+
+{% include home-featured.html %}
 
 <footer class="umbral-foot">
   <p>CENIZAS · <span translate="no">archivo de trazas</span></p>

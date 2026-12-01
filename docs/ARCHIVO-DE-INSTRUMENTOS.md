@@ -27,7 +27,7 @@ es la lectura de esa propiedad.
 
 | Sección | Qué mide | Instrumento |
 |---|---|---|
-| Home | La llegada al archivo | Cámara de niebla + umbral + pieza |
+| Home | La llegada al archivo | Cámara de niebla + cita + Archivo + Rizoma |
 | Poemas | La voz | Primera línea como traza; serie como contenedor; fecha marginal |
 | Imaginario | La placa y su formato | Hoja de contactos + mesa de luz + fin de rollo |
 | Rastros | El pensamiento continuo | Cuaderno sin clicks + sismógrafo |
@@ -59,6 +59,8 @@ quedan fuera del menú.
 - No se usan tarjetas, sombras, radios ni halos decorativos.
 - El mono se usa para medir, no como disfraz técnico.
 - La cámara de niebla no se repite fuera del home.
+- Archivo sortea Código, Poema, Reporte, Imagen y Dispositivo con el mismo
+  peso por tipo; Rizoma va después, como deriva secundaria.
 - Cada sección conserva su material y su voz; el modelo no homogeneiza.
 
 ## Estado
