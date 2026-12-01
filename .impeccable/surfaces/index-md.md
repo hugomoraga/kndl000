@@ -31,6 +31,6 @@ FIRST VIEWPORT: Full-bleed canvas chamber. A thin luminous threshold line crosse
 
 FORM: Cloud chamber as the native instrument of the surface; the threshold is the condensation line. seed: a4cf1939935810e0.
 
-POST-HERO: Rastro and Archivo share a 6.5rem marginal rail and a content column. Rastro carries `[ Rastro ]` and three dots; Archivo carries `[ Archivo ]` and a small `Otra pieza` control in the margin, with the piece open in the content column: title, first line, arrow. Rizoma opens into a full-width two-column spread: label, dash and description on the left; Exploraciones list with number, title, meta and arrow on the right, separated by a single vertical hairline. No horizontal rules between entries; only the first opens with a hairline and the footer closes.
+POST-HERO: Rastro and Archivo share a 6.5rem marginal rail and a content column. Rastro carries `[ Rastro ]` and three dots; Archivo carries `[ Archivo ]` and a small `Otra pieza` control in the margin, with a curated pool in `_data/destacados.yml` and the piece open in the content column: title, first line, arrow. Rizoma opens into a full-width two-column spread: label, dash and description on the left; Exploraciones list with number, title, meta and arrow on the right, separated by a single vertical hairline. No horizontal rules between entries; only the first opens with a hairline and the footer closes.
 
 FINISH: unreviewed and undocumented is unfinished; this build ends with the finish review, the verdict, DESIGN.md, and every shipping raster carrying its provenance.

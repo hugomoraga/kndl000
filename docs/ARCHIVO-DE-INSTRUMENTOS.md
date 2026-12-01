@@ -59,9 +59,10 @@ quedan fuera del menú.
 - No se usan tarjetas, sombras, radios ni halos decorativos.
 - El mono se usa para medir, no como disfraz técnico.
 - La cámara de niebla no se repite fuera del home.
-- Archivo sortea Código, Poema, Reporte, Imagen y Dispositivo con el mismo
-  peso por tipo. Rastro y Archivo comparten una retícula marginal; Rizoma
-  abre un spread de dos columnas, como deriva secundaria.
+- Archivo rota una selección curada de seis piezas (`_data/destacados.yml`):
+  serie, imagen, vestigio, código, reporte y dispositivo. Rastro y Archivo
+  comparten una retícula marginal; Rizoma abre un spread de dos columnas,
+  como deriva secundaria.
 - Cada sección conserva su material y su voz; el modelo no homogeneiza.
 
 ## Estado

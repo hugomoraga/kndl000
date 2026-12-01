@@ -1,0 +1,47 @@
+# Selección curada para la portada.
+# El bloque [ Archivo ] rota entre estas piezas; "Otra pieza" vuelve a sortear
+# dentro de la selección. No es un ranking: es una puerta de entrada al corpus.
+
+- kind: "Serie"
+  title: "Nudos"
+  lead: "Solo 10.000 nudos, escurridizos, sin pronunciarse."
+  year: "2026"
+  href: "/poemas/series/nudos/"
+  ref: "SER/nudos"
+
+- kind: "Imagen"
+  title: "El peso del Cielo"
+  lead: "Choquequirao, Perú."
+  year: ""
+  href: "/imaginario/el-peso-del-cielo/"
+  ref: "IMG/el-peso-del-cielo"
+  image: "/assets/media/images/40779D92-5793-4E28-8173-5A962F287CE6.jpg"
+  imageAlt: "El peso del Cielo"
+
+- kind: "Vestigio"
+  title: "Página que ya no responde"
+  lead: "El servidor no responde. DNS_PROBE_FINISHED_NXDOMAIN"
+  year: "2026"
+  href: "/vestigios/pagina-que-ya-no-responde/"
+  ref: "VES/pagina-que-ya-no-responde"
+
+- kind: "Código"
+  title: "Lo que mira una palabra"
+  lead: "Un transformador mínimo con self-attention, entrenado con el corpus."
+  year: "2026"
+  href: "/codigo/atencion/"
+  ref: "COD/atencion"
+
+- kind: "Reporte"
+  title: "5-meo-dmt - El vacío y la respiración"
+  lead: "Bailar para no morir"
+  year: "2023"
+  href: "/melange-reports/5-meo-dmt-el-vac%C3%ADo-y-la-respiraci%C3%B3n/"
+  ref: "REP/5-meo-dmt"
+
+- kind: "Dispositivo"
+  title: "Nacre"
+  lead: "Instrumento generativo de sonido."
+  year: "2026"
+  href: "/dispositivos/nacre/"
+  ref: "DIS/nacre"

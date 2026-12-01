@@ -1,17 +1,11 @@
 {%- comment -%}
-  Una pieza aleatoria del archivo para la portada.
+  Una pieza destacada del archivo para la portada.
 
-  El pool incluye código, poemas, reportes Melange, imágenes y dispositivos
-  publicados. El diario y los rastros no entran: viven en sus propias
-  secciones. El sorteo elige primero un tipo y después una pieza, para que
-  ninguna sección domine por tener más entradas.
+  El pool es curado en `_data/destacados.yml`. El bloque rota entre esas
+  piezas; "Otra pieza" vuelve a sortear dentro de la selección. El diario y
+  los rastros no entran: viven en sus propias secciones.
 {%- endcomment -%}
-{%- assign _pool = 50 -%}
-{%- if site.data.home and site.data.home.archivo -%}
-  {%- assign _pool = site.data.home.archivo.pool_limit | default: 50 -%}
-{%- endif -%}
-{%- assign archivo_reports = site.melange_reports | where_exp: "item", "item.wip != true" -%}
-{%- assign _fb = archivo_reports | first -%}
+{%- assign _fb = site.data.destacados | first -%}
 
 <article class="umbral-entry umbral-entry--archivo" id="archivo" aria-labelledby="archivo-title">
   <div class="umbral-entry__margin">
@@ -24,11 +18,10 @@
       <noscript>
         {%- if _fb -%}
         <article class="archivo__item">
-          <a class="archivo__link" href="{{ _fb.url | relative_url }}" aria-label="Reporte: {{ _fb.title | escape }}">
+          <a class="archivo__link" href="{{ _fb.href | relative_url }}" aria-label="{{ _fb.kind | escape }}: {{ _fb.title | escape }}">
             <h3 class="archivo__piece">{{ _fb.title | escape }}</h3>
-            {%- assign _fb_lead = _fb.subtitle | default: _fb.summary -%}
-            {%- if _fb_lead and _fb_lead != "" -%}
-            <p class="archivo__lead">{{ _fb_lead | escape }}</p>
+            {%- if _fb.lead and _fb.lead != "" -%}
+            <p class="archivo__lead">{{ _fb.lead | escape }}</p>
             {%- endif -%}
             <span class="archivo__arrow" aria-hidden="true">→</span>
           </a>
@@ -43,73 +36,10 @@
 
 <script type="application/json" id="archivo-items">
 [
-{%- assign archivo_first = true -%}
-{%- for c in site.codigos limit: _pool -%}
-  {%- assign _lead_raw = c.concept | default: "" -%}
-  {%- capture _lead_html -%}{{ _lead_raw | markdownify }}{%- endcapture -%}
-  {%- assign _lead = _lead_html | strip_html | normalize_whitespace | strip | truncate: 180, "…" -%}
-  {%- assign _year = "" -%}
-  {%- if c.date and c.date != "" -%}{%- assign _year = c.date | date: "%Y" -%}{%- endif -%}
-  {%- unless archivo_first -%},{%- endunless -%}{%- assign archivo_first = false -%}
-{"kind":"Código","text":{{ c.title | jsonify }},"lead":{{ _lead | jsonify }},"year":{{ _year | jsonify }},"href":{{ c.url | relative_url | jsonify }},"ref":{{ c.slug | prepend: "COD/" | jsonify }}}
-{%- endfor -%}
-{%- for poem in site.poems limit: _pool -%}
-  {%- assign _parts = poem.content | split: "<p>" -%}
-  {%- assign _lead_raw = "" -%}
-  {%- if _parts.size > 1 -%}
-    {%- assign _lead_raw = _parts[1] | split: "</p>" | first | newline_to_br | split: "<br />" | first | strip_html | normalize_whitespace | strip -%}
-  {%- endif -%}
-  {%- assign _lead_norm = _lead_raw | downcase | replace: "á", "a" | replace: "é", "e" | replace: "í", "i" | replace: "ó", "o" | replace: "ú", "u" | replace: "ü", "u" | replace: "ñ", "n" | strip -%}
-  {%- assign _title_norm = poem.title | downcase | replace: "á", "a" | replace: "é", "e" | replace: "í", "i" | replace: "ó", "o" | replace: "ú", "u" | replace: "ü", "u" | replace: "ñ", "n" | strip -%}
-  {%- if _lead_norm == _title_norm -%}{%- assign _lead_raw = "" -%}{%- endif -%}
-  {%- assign _lead = _lead_raw | truncate: 180, "…" -%}
-  {%- assign _year = "" -%}
-  {%- if poem.date and poem.date != "" -%}{%- assign _year = poem.date | date: "%Y" -%}{%- endif -%}
-  {%- unless archivo_first -%},{%- endunless -%}{%- assign archivo_first = false -%}
-{"kind":"Poema","text":{{ poem.title | jsonify }},"lead":{{ _lead | jsonify }},"year":{{ _year | jsonify }},"href":{{ poem.url | relative_url | jsonify }},"ref":{{ poem.slug | prepend: "POE/" | jsonify }}}
-{%- endfor -%}
-{%- for report in archivo_reports limit: _pool -%}
-  {%- assign _lead_raw = report.subtitle | default: "" -%}
-  {%- if _lead_raw == "" -%}{%- assign _lead_raw = report.summary | default: "" -%}{%- endif -%}
-  {%- if _lead_raw == "" -%}
-    {%- assign _parts = report.content | split: "<p>" -%}
-    {%- if _parts.size > 1 -%}
-      {%- assign _lead_raw = _parts[1] | split: "</p>" | first | strip_html | normalize_whitespace | strip -%}
-    {%- endif -%}
-  {%- endif -%}
-  {%- assign _lead = _lead_raw | truncate: 180, "…" -%}
-  {%- assign _year = "" -%}
-  {%- if report.date and report.date != "" -%}{%- assign _year = report.date | date: "%Y" -%}{%- endif -%}
-  {%- unless archivo_first -%},{%- endunless -%}{%- assign archivo_first = false -%}
-{"kind":"Reporte","text":{{ report.title | jsonify }},"lead":{{ _lead | jsonify }},"year":{{ _year | jsonify }},"href":{{ report.url | relative_url | jsonify }},"ref":{{ report.slug | prepend: "REP/" | jsonify }}}
-{%- endfor -%}
-{%- for img in site.images limit: _pool -%}
-  {%- assign _img_src = img.image | default: "" -%}
-  {%- if _img_src != "" -%}
-    {%- assign _lead_raw = img.caption | default: "" -%}
-    {%- assign _title_key = img.title | downcase | replace: "á", "a" | replace: "é", "e" | replace: "í", "i" | replace: "ó", "o" | replace: "ú", "u" | replace: "ü", "u" | replace: "ñ", "n" | strip -%}
-    {%- assign _lead_key = _lead_raw | downcase | replace: "á", "a" | replace: "é", "e" | replace: "í", "i" | replace: "ó", "o" | replace: "ú", "u" | replace: "ü", "u" | replace: "ñ", "n" | strip -%}
-    {%- if _lead_key == _title_key -%}{%- assign _lead_raw = "" -%}{%- endif -%}
-    {%- if _lead_raw == "" -%}{%- assign _lead_raw = img.place | default: "" -%}{%- endif -%}
-    {%- if _lead_raw == "" -%}{%- assign _lead_raw = img.captured | default: "" -%}{%- endif -%}
-    {%- if _lead_raw == "" -%}{%- assign _lead_raw = img.alt | default: "" -%}{%- endif -%}
-    {%- assign _lead_key = _lead_raw | downcase | replace: "á", "a" | replace: "é", "e" | replace: "í", "i" | replace: "ó", "o" | replace: "ú", "u" | replace: "ü", "u" | replace: "ñ", "n" | strip -%}
-    {%- if _lead_key == _title_key -%}{%- assign _lead_raw = "" -%}{%- endif -%}
-    {%- assign _lead = _lead_raw | strip_html | normalize_whitespace | strip | truncate: 180, "…" -%}
-    {%- assign _img_alt = img.alt | default: img.caption | default: img.title -%}
-    {%- assign _year = "" -%}
-    {%- unless archivo_first -%},{%- endunless -%}{%- assign archivo_first = false -%}
-{"kind":"Imagen","text":{{ img.title | jsonify }},"lead":{{ _lead | jsonify }},"year":{{ _year | jsonify }},"href":{{ img.url | relative_url | jsonify }},"ref":{{ img.slug | prepend: "IMG/" | jsonify }},"image":{{ _img_src | relative_url | jsonify }},"imageAlt":{{ _img_alt | jsonify }}}
-  {%- endif -%}
-{%- endfor -%}
-{%- for dev in site.dispositivos limit: _pool -%}
-  {%- assign _lead_raw = dev.tagline | default: "" -%}
-  {%- if _lead_raw == "" -%}{%- assign _lead_raw = dev.description | default: "" -%}{%- endif -%}
-  {%- assign _lead = _lead_raw | strip_html | normalize_whitespace | strip | truncate: 180, "…" -%}
-  {%- assign _year = "" -%}
-  {%- if dev.date and dev.date != "" -%}{%- assign _year = dev.date | date: "%Y" -%}{%- endif -%}
-  {%- unless archivo_first -%},{%- endunless -%}{%- assign archivo_first = false -%}
-{"kind":"Dispositivo","text":{{ dev.title | jsonify }},"lead":{{ _lead | jsonify }},"year":{{ _year | jsonify }},"href":{{ dev.url | relative_url | jsonify }},"ref":{{ dev.slug | prepend: "DIS/" | jsonify }}}
+{%- assign destacados_first = true -%}
+{%- for item in site.data.destacados -%}
+  {%- unless destacados_first -%},{%- endunless -%}{%- assign destacados_first = false -%}
+{"kind":{{ item.kind | jsonify }},"text":{{ item.title | jsonify }},"lead":{{ item.lead | default: "" | jsonify }},"year":{{ item.year | default: "" | jsonify }},"href":{{ item.href | relative_url | jsonify }},"ref":{{ item.ref | default: item.title | jsonify }}{% if item.image %},"image":{{ item.image | relative_url | jsonify }},"imageAlt":{{ item.imageAlt | default: item.title | jsonify }}{% endif %}}
 {%- endfor -%}
 ]
 </script>

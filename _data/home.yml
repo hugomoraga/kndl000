@@ -8,7 +8,3 @@ collage:
   max_items: 6
   # true = aleatorio desde la colección Imaginario (site.images); false = lista manual en assemblage.yml
   dynamic: true
-
-archivo:
-  # Cuántas piezas de cada tipo entran al sorteo de la muestra
-  pool_limit: 50

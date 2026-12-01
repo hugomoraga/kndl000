@@ -290,7 +290,7 @@ Todo es recto: radios de 0px, reglas de 1px, bordes completos cuando existen. La
 ### Archivo — una pieza
 - **Structure:** una sola pieza por visita dentro de la retícula post-hero: `[ Archivo ]` y `Otra pieza` viven en el margen; el título, la primera línea y la flecha ocupan la columna de contenido, y si la pieza es una imagen suma una miniatura 4:3 a la derecha. Sin reglas internas ni caja; toda la pieza es el enlace.
 - **Meta:** el tipo y el año no se muestran en la placa; viven en el `aria-label` del enlace y en el anuncio de estado. El diario y los rastros no entran; los reportes Melange publicados, las imágenes y los dispositivos sí.
-- **Sorteo:** se elige primero un tipo y después una pieza, para que ninguna sección domine por cantidad; `Otra pieza` vuelve a sortear sin repetir la pieza anterior.
+- **Selección:** el pool vive en `_data/destacados.yml`; son seis piezas curadas entre serie, imagen, vestigio, código, reporte y dispositivo. `Otra pieza` vuelve a sortear dentro de la selección sin repetir la anterior.
 - **Hover:** el título sube a marfil, la primera línea se aclara y la flecha pasa a marfil. Sin subrayado ni línea de hover.
 
 ### Rizoma — deriva

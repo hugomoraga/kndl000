@@ -19,15 +19,6 @@
   }
   if (!Array.isArray(items) || items.length === 0) return;
 
-  // Un pool por tipo: el sorteo pesa igual a cada sección, no a su cantidad
-  // de piezas. Así Código no tapa a Poemas, Melange, Imaginario ni Dispositivos.
-  var pools = {};
-  items.forEach(function (item) {
-    var kind = item.kind != null ? String(item.kind) : "Archivo";
-    if (!pools[kind]) pools[kind] = [];
-    pools[kind].push(item);
-  });
-  var kinds = Object.keys(pools);
   var lastRef = null;
 
   function random(arr) {
@@ -52,15 +43,11 @@
   }
 
   function pickItem() {
-    var kind = random(kinds);
-    var pool = pools[kind];
-    if (pool.length > 1) {
-      var withoutLast = pool.filter(function (item) {
-        return item.ref !== lastRef;
-      });
-      if (withoutLast.length) pool = withoutLast;
-    }
-    var item = random(pool);
+    var candidates = items.filter(function (item) {
+      return item.ref !== lastRef;
+    });
+    if (candidates.length === 0) candidates = items;
+    var item = random(candidates);
     lastRef = item.ref;
     return item;
   }
