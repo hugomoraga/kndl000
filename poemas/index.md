@@ -66,7 +66,7 @@ description: "Archivo de poemas — CENIZAS. Versos breves, simbólicos, fragmen
         {%- assign _series_url = '/poemas/series/' | append: _series_slug | append: '/' -%}
         <article class="poemas-index__entry poemas-index__entry--series">
           <header class="poemas-index__series-head">
-            <a class="poemas-index__series-label" href="{{ _series_url | relative_url }}">Serie · {{ _value }} · {{ _members.size }} {% if _members.size == 1 %}parte{% else %}partes{% endif %}</a>
+            <a class="poemas-index__series-label" href="{{ _series_url | relative_url }}">{{ _value }} · {{ _members.size }} {% if _members.size == 1 %}parte{% else %}partes{% endif %}</a>
             <time class="poemas-index__date" datetime="{{ _date }}">{{ _date }}</time>
           </header>
           <ol class="poemas-index__series-list">
@@ -76,9 +76,8 @@ description: "Archivo de poemas — CENIZAS. Versos breves, simbólicos, fragmen
               {%- capture _trace -%}{%- include poema-traza.html poem=poem -%}{%- endcapture -%}
               {%- assign _trace = _trace | strip -%}
               <li class="poemas-index__series-item">
-                <span class="poemas-index__series-part">{{ _part }}</span>
                 <a class="poemas-index__series-link" href="{{ poem.url | relative_url }}">
-                  <span class="poemas-index__series-name">{{ poem.title }}</span>
+                  <span class="poemas-index__series-name"><span class="poemas-index__series-part">{{ _part }}</span> {{ poem.title }}</span>
                   {%- if _trace != "" -%}<span class="poemas-index__trace">{{ _trace }}</span>{%- endif -%}
                 </a>
               </li>

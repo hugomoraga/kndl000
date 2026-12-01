@@ -1263,8 +1263,7 @@ main {
 .poemas-index__entry--series {
   display: block;
   margin: 0.35rem 0;
-  padding: clamp(0.9rem, 1.8vw, 1.3rem) 0 clamp(1rem, 2vw, 1.4rem) clamp(1rem, 2vw, 1.4rem);
-  border-left: 1px solid var(--umbral-rule);
+  padding: clamp(0.9rem, 1.8vw, 1.3rem) 0 clamp(1rem, 2vw, 1.4rem);
 }
 
 .poemas-index__series-head {
@@ -1300,16 +1299,13 @@ main {
 }
 
 .poemas-index__series-item {
-  display: grid;
-  grid-template-columns: 1.2rem minmax(0, 1fr);
-  gap: 0.7rem;
-  align-items: start;
+  display: block;
 }
 
 .poemas-index__series-part {
-  padding-top: 0.15rem;
-  font-family: var(--font-mono);
-  font-size: 0.7rem;
+  display: inline-block;
+  min-width: 1.2em;
+  margin-right: 0.35em;
   font-variant-numeric: tabular-nums;
   letter-spacing: 0.04em;
   color: var(--umbral-faint);
@@ -1351,18 +1347,9 @@ body.reading-melange .page-title .page-title__sigil {
     padding-top: 0;
   }
 
-  .poemas-index__entry--series {
-    padding-left: 0.9rem;
-  }
-
   .poemas-index__series-head {
     flex-direction: column;
     gap: 0.1rem;
-  }
-
-  .poemas-index__series-item {
-    grid-template-columns: 1rem minmax(0, 1fr);
-    gap: 0.5rem;
   }
 
   .poemas-index__trace {

@@ -45,8 +45,9 @@ El índice mide **la voz**:
 
 - Cuaderno continuo: las entradas se suceden sin reglas por poema; el aire
   separa una voz de la siguiente.
-- Serie: bloque con regla lateral; label mono “Serie · nombre · N partes” +
-  fecha marginal; después cada parte con número, título etiqueta y traza.
+- Serie: label mono “nombre · N partes” + fecha marginal; después cada parte
+  con número, título etiqueta y traza, alineada con los sueltos. Sin regla
+  lateral ni indentación.
 - Suelto: título etiqueta mono + traza grande en un solo enlace; fecha marginal.
 - Traza: serif itálica, `--umbral-ink`, 1.25–1.55rem, máximo 56ch y 2 líneas
   (`line-clamp`). Es lo que se lee; el título es la etiqueta.
@@ -57,8 +58,7 @@ El índice mide **la voz**:
 
 ## Responsive
 
-- ≤600px: una columna; fecha arriba de la entrada; cabecera de serie en columna
-  y regla lateral conservada.
+- ≤600px: una columna; fecha arriba de la entrada; cabecera de serie en columna.
 - La traza conserva 1–2 líneas; el título no se trunca.
 
 ## Acceptance checks
